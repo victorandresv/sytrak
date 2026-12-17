@@ -27,8 +27,9 @@
 #import <Cocoa/Cocoa.h>
 #import <OpenEmuBase/OEGameCore.h>
 #import "OEGCSystemResponderClient.h"
+#import "../OpenEmu/SystemPlugins/Wii/OEWiiSystemResponderClient.h"
 
-/// GameCube core: hosts Dolphin, built as libdolphin_oe.dylib (bundled in Frameworks).
+/// GameCube and Wii core: hosts Dolphin, built as libdolphin_oe.dylib (bundled in Frameworks).
 /// Dolphin runs headless on Metal; OpenEmu receives its frames and audio through the bridge.
 OE_EXPORTED_CLASS
 @interface DolphinCCGameCore : OEGameCore

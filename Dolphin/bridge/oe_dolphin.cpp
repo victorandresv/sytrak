@@ -19,11 +19,14 @@
 #include "Core/BootManager.h"
 #include "Core/Config/GraphicsSettings.h"
 #include "Core/Config/MainSettings.h"
+#include "Core/Config/WiimoteSettings.h"
 #include "Core/Core.h"
 #include "Core/HW/ProcessorInterface.h"
+#include "Core/HW/Wiimote.h"
 #include "Core/Host.h"
 #include "Core/State.h"
 #include "Core/System.h"
+#include "DiscIO/Volume.h"
 #include "InputCommon/ControllerInterface/ControllerInterface.h"
 #include "InputCommon/ControllerInterface/CoreDevice.h"
 #include "UICommon/UICommon.h"
@@ -60,9 +63,10 @@ std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core
 namespace
 {
 constexpr int kPorts = 4;
-std::atomic<float> g_values[kPorts][OE_GC_CONTROL_COUNT];
+std::atomic<float> g_values[kPorts][OE_CONTROL_COUNT];
 WindowSystemInfo g_wsi;
 bool g_initialized = false;
+bool g_controllers_ready = false;
 
 // --- Video: the newest frame handed over by Dolphin's frame dumper. ---------------------------
 
@@ -123,6 +127,17 @@ public:
     }
     AddInput(new OEInput("Trigger L", &g_values[port][OE_GC_TRIGGER_L], 0));
     AddInput(new OEInput("Trigger R", &g_values[port][OE_GC_TRIGGER_R], 0));
+
+    static const char* wii_buttons[] = {"A", "B", "1", "2", "-", "+", "Home", "Up", "Down", "Left", "Right", "C", "Z", "Shake"};
+    for (int i = OE_WII_A; i <= OE_WII_SHAKE; i++)
+      AddInput(new OEInput(std::string("Wii ") + wii_buttons[i - OE_WII_A], &g_values[port][i], 0));
+    static const struct { const char* name; int control; } wii_axes[] = {
+        {"Nunchuk X", OE_WII_NUN_X}, {"Nunchuk Y", OE_WII_NUN_Y}, {"Pointer X", OE_WII_PTR_X}, {"Pointer Y", OE_WII_PTR_Y}};
+    for (const auto& axis : wii_axes)
+    {
+      AddInput(new OEInput(std::string(axis.name) + "+", &g_values[port][axis.control], +1));
+      AddInput(new OEInput(std::string(axis.name) + "-", &g_values[port][axis.control], -1));
+    }
   }
   std::string GetName() const override { return "Pad"; }
   std::string GetSource() const override { return "OpenEmu"; }
@@ -153,6 +168,33 @@ void WriteGCPadConfig()
   File::CreateFullPath(File::GetUserPath(D_CONFIG_IDX));
   std::ofstream(File::GetUserPath(D_CONFIG_IDX) + "GCPadNew.ini") << ini;
 }
+
+// Maps every emulated Wii Remote (with Nunchuk) to its OpenEmu device. Held sideways for the games
+// that are played that way (the d-pad and tilt are then rotated by Dolphin).
+void WriteWiimoteConfig(bool sideways)
+{
+  std::string ini;
+  for (int port = 0; port < kPorts; port++)
+  {
+    ini += "[Wiimote" + std::to_string(port + 1) + "]\n";
+    ini += "Device = OpenEmu/" + std::to_string(port) + "/Pad\n";
+    ini += "Extension = Nunchuk\n";
+    ini += std::string("Options/Sideways Wiimote = ") + (sideways ? "True" : "False") + "\n";
+    static const struct { const char* key; const char* control; } map[] = {
+        {"Buttons/A", "Wii A"}, {"Buttons/B", "Wii B"}, {"Buttons/1", "Wii 1"}, {"Buttons/2", "Wii 2"},
+        {"Buttons/-", "Wii -"}, {"Buttons/+", "Wii +"}, {"Buttons/Home", "Wii Home"},
+        {"D-Pad/Up", "Wii Up"}, {"D-Pad/Down", "Wii Down"}, {"D-Pad/Left", "Wii Left"}, {"D-Pad/Right", "Wii Right"},
+        {"IR/Up", "Pointer Y+"}, {"IR/Down", "Pointer Y-"}, {"IR/Left", "Pointer X-"}, {"IR/Right", "Pointer X+"},
+        {"Shake/X", "Wii Shake"}, {"Shake/Y", "Wii Shake"}, {"Shake/Z", "Wii Shake"},
+        {"Nunchuk/Buttons/C", "Wii C"}, {"Nunchuk/Buttons/Z", "Wii Z"},
+        {"Nunchuk/Stick/Up", "Nunchuk Y+"}, {"Nunchuk/Stick/Down", "Nunchuk Y-"},
+        {"Nunchuk/Stick/Left", "Nunchuk X-"}, {"Nunchuk/Stick/Right", "Nunchuk X+"}};
+    for (const auto& m : map)
+      ini += std::string(m.key) + " = `" + m.control + "`\n";
+  }
+  File::CreateFullPath(File::GetUserPath(D_CONFIG_IDX));
+  std::ofstream(File::GetUserPath(D_CONFIG_IDX) + "WiimoteNew.ini") << ini;
+}
 }  // namespace
 
 // --- API ----------------------------------------------------------------------------------------
@@ -178,11 +220,6 @@ bool oe_dolphin_init(const char* sys_dir, const char* user_dir)
 
   FrameDumper::SetFrameSink(FrameSink, nullptr);
 
-  WriteGCPadConfig();
-  UICommon::InitControllers(g_wsi);
-  for (int port = 0; port < kPorts; port++)
-    g_controller_interface.AddDevice(std::make_shared<OEDevice>(port));
-
   g_initialized = true;
   return true;
 }
@@ -194,6 +231,27 @@ bool oe_dolphin_boot(const char* game_path)
   auto boot = BootParameters::GenerateFromFile(game_path);
   if (!boot)
     return false;
+
+  // Wii titles played with the Wii Remote on its side (New Super Mario Bros. Wii, Donkey Kong Country Returns).
+  bool sideways = false;
+  if (auto disc = DiscIO::CreateDisc(game_path))
+  {
+    const std::string id = disc->GetGameID();
+    sideways = id.rfind("SMN", 0) == 0 || id.rfind("SF8", 0) == 0;
+  }
+
+  // Controllers are set up here because their configuration depends on the game.
+  if (!g_controllers_ready)
+  {
+    for (int i = 0; i < kPorts; i++)
+      Config::SetBase(Config::GetInfoForWiimoteSource(i), WiimoteSource::Emulated);
+    WriteGCPadConfig();
+    WriteWiimoteConfig(sideways);
+    UICommon::InitControllers(g_wsi);
+    for (int port = 0; port < kPorts; port++)
+      g_controller_interface.AddDevice(std::make_shared<OEDevice>(port));
+    g_controllers_ready = true;
+  }
   return BootManager::BootCore(Core::System::GetInstance(), std::move(boot), g_wsi);
 }
 
@@ -215,6 +273,8 @@ void oe_dolphin_set_paused(bool paused)
 {
   Core::SetState(Core::System::GetInstance(), paused ? Core::State::Paused : Core::State::Running);
 }
+
+void oe_dolphin_set_scale(int scale) { Config::SetBase(Config::GFX_EFB_SCALE, std::clamp(scale, 1, 6)); }
 
 void oe_dolphin_reset() { Core::System::GetInstance().GetProcessorInterface().ResetButton_Tap(); }
 
@@ -264,7 +324,7 @@ int oe_dolphin_pull_audio(int16_t* stereo, int max_frames)
 
 void oe_dolphin_set_input(int port, int control, float value)
 {
-  if (port >= 0 && port < kPorts && control >= 0 && control < OE_GC_CONTROL_COUNT)
+  if (port >= 0 && port < kPorts && control >= 0 && control < OE_CONTROL_COUNT)
     g_values[port][control].store(value, std::memory_order_relaxed);
 }
 

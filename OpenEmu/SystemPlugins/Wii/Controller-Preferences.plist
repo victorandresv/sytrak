@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEControllerImageKey</key>
+	<string>controller_wii</string>
+	<key>OEControllerImageMaskKey</key>
+	<string>controller_wii_mask</string>
+	<key>OEControllerKeyPositionKey</key>
+	<dict>
+		<key>OEWiiButtonUp</key>
+		<string>{120, 425}</string>
+		<key>OEWiiButtonDown</key>
+		<string>{120, 365}</string>
+		<key>OEWiiButtonLeft</key>
+		<string>{90, 395}</string>
+		<key>OEWiiButtonRight</key>
+		<string>{150, 395}</string>
+		<key>OEWiiAnalogUp</key>
+		<string>{345, 238}</string>
+		<key>OEWiiAnalogDown</key>
+		<string>{345, 162}</string>
+		<key>OEWiiAnalogLeft</key>
+		<string>{307, 200}</string>
+		<key>OEWiiAnalogRight</key>
+		<string>{383, 200}</string>
+		<key>OEWiiPointerUp</key>
+		<string>{385, 420}</string>
+		<key>OEWiiPointerDown</key>
+		<string>{385, 360}</string>
+		<key>OEWiiPointerLeft</key>
+		<string>{355, 390}</string>
+		<key>OEWiiPointerRight</key>
+		<string>{415, 390}</string>
+		<key>OEWiiButtonA</key>
+		<string>{120, 310}</string>
+		<key>OEWiiButtonB</key>
+		<string>{197, 302}</string>
+		<key>OEWiiButtonOne</key>
+		<string>{120, 165}</string>
+		<key>OEWiiButtonTwo</key>
+		<string>{120, 115}</string>
+		<key>OEWiiButtonMinus</key>
+		<string>{75, 250}</string>
+		<key>OEWiiButtonPlus</key>
+		<string>{165, 250}</string>
+		<key>OEWiiButtonHome</key>
+		<string>{120, 250}</string>
+		<key>OEWiiButtonC</key>
+		<string>{345, 115}</string>
+		<key>OEWiiButtonZ</key>
+		<string>{345, 60}</string>
+		<key>OEWiiButtonShake</key>
+		<string>{120, 55}</string>
+	</dict>
+</dict>
+</plist>

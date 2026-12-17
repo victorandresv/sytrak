@@ -28,9 +28,23 @@ import OpenEmuSystem
 class OEGCSystemController: OESystemController {
     // Read header to detect GameCube ISO, GCM & CISO.
     override func canHandle(_ file: OEFile) -> OEFileSupport {
-        // Handle gcm file and return early
-        if ["gcm", "gcz", "rvz"].contains(file.fileExtension) {
+        // Wii discs use the same extensions, so the compressed formats are told apart from their own headers:
+        // RVZ/WIA keep the disc type (1 = GameCube, 2 = Wii) at 0x48, GCZ a platform flag (1 = Wii) at 4.
+        func readUInt32(at offset: Int, bigEndian: Bool) -> UInt32 {
+            let bytes = [UInt8](file.readData(in: NSRange(location: offset, length: 4)))
+            guard bytes.count == 4 else { return 0 }
+            let word = bytes.reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
+            return bigEndian ? word : word.byteSwapped
+        }
+        switch file.fileExtension {
+        case "gcm":
             return .yes
+        case "gcz":
+            return readUInt32(at: 4, bigEndian: false) == 1 ? .no : .yes
+        case "rvz":
+            return readUInt32(at: 0x48, bigEndian: true) == 2 ? .no : .yes
+        default:
+            break
         }
 
         var dataRange = NSRange(location: 0x1C, length: 4)

@@ -31,8 +31,8 @@
 
 #define MAX_PORTS 4
 #define AUDIO_CAPACITY 4096     // stereo frames pulled per emulated frame, at most
-#define VIDEO_W 1920            // OpenEmu's bitmap renderer needs a fixed buffer: frames are drawn into its top-left corner
-#define VIDEO_H 1080
+#define VIDEO_W 5120            // OpenEmu's bitmap renderer needs a fixed buffer: frames are drawn into its top-left corner.
+#define VIDEO_H 2880            // Big enough for the 6x (4K) widescreen frame, the largest Dolphin is asked for.
 
 #pragma mark - Bridge (libdolphin_oe.dylib is loaded at run time, like Flycast's libretro build)
 
@@ -48,6 +48,7 @@ static struct {
     void (*frame_size)(int *, int *);
     int  (*audio_rate)(void);
     int  (*pull_audio)(int16_t *, int);
+    void (*set_scale)(int);
     void (*set_input)(int, int, float);
     bool (*save_state)(const char *);
     bool (*load_state)(const char *);
@@ -74,6 +75,7 @@ static bool resolveBridge(const char *path, const char **problem)
     RESOLVE(frame_size, "oe_dolphin_frame_size")
     RESOLVE(audio_rate, "oe_dolphin_audio_rate")
     RESOLVE(pull_audio, "oe_dolphin_pull_audio")
+    RESOLVE(set_scale,  "oe_dolphin_set_scale")
     RESOLVE(set_input,  "oe_dolphin_set_input")
     RESOLVE(save_state, "oe_dolphin_save_state")
     RESOLVE(load_state, "oe_dolphin_load_state")
@@ -82,14 +84,32 @@ static bool resolveBridge(const char *path, const char **problem)
     return true;
 }
 
+
+// Dolphin reads the pad on its own clock, so a very short tap could fall between two reads:
+// a released button is held for a moment longer. A new press cancels the pending release.
+static uint32_t gPressGeneration[MAX_PORTS][OE_CONTROL_COUNT];
+
+static void setButton(int port, int control, bool down)
+{
+    uint32_t generation = ++gPressGeneration[port][control];
+    if (down) {
+        dol.set_input(port, control, 1.0f);
+        return;
+    }
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 60 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+        if (gPressGeneration[port][control] == generation)
+            dol.set_input(port, control, 0.0f);
+    });
+}
+
 #pragma mark - Core
 
-@interface DolphinCCGameCore () <OEGCSystemResponderClient>
+@interface DolphinCCGameCore () <OEGCSystemResponderClient, OEWiiSystemResponderClient>
 @end
 
 @implementation DolphinCCGameCore
 {
-    uint8_t *_video;                    // BGRA frame shown by OpenEmu (Metal backend order)
+    uint8_t *_video;                    // RGBA frame shown by OpenEmu (Dolphin's frame dump is RGBA8)
     OEIntRect _screenRect;              // the part of the buffer that holds the current frame
     OEIntSize _aspectSize;
     int16_t _audio[AUDIO_CAPACITY * 2];
@@ -97,6 +117,8 @@ static bool resolveBridge(const char *path, const char **problem)
     BOOL _booted;
     NSString *_pendingStatePath;
     float _stick[MAX_PORTS][8];         // analog up/down/left/right of the main stick, then the C stick
+    float _wiiAxis[MAX_PORTS][8];       // Nunchuk stick up/down/left/right, then the IR pointer
+    NSArray<NSMutableDictionary *> *_displayModes;
 }
 
 - (instancetype)init
@@ -135,7 +157,7 @@ static bool resolveBridge(const char *path, const char **problem)
     [[NSFileManager defaultManager] createDirectoryAtPath:userDir withIntermediateDirectories:YES attributes:nil error:nil];
 
     if (!dol.init(sysDir.fileSystemRepresentation, userDir.fileSystemRepresentation)
-        || !dol.boot(path.fileSystemRepresentation)) {
+        || (dol.set_scale((int)[self savedResolutionIndex] + 1), !dol.boot(path.fileSystemRepresentation))) {
         if (error)
             *error = [NSError errorWithDomain:OEGameCoreErrorDomain code:OEGameCoreCouldNotLoadROMError userInfo:@{
                 NSLocalizedDescriptionKey: @"Dolphin could not start this game." }];
@@ -177,6 +199,46 @@ static bool resolveBridge(const char *path, const char **problem)
         [[self audioBufferAtIndex:0] write:_audio maxLength:(NSUInteger)got * 2 * sizeof(int16_t)];
 }
 
+#pragma mark - Display mode: internal resolution
+
+// Dolphin renders at a whole multiple of the native 640x480; the menu entry n is scale n + 1.
+static NSArray<NSString *> *ResolutionNames(void)
+{
+    return @[@"Native (640x480)", @"2x (720p)", @"3x (1080p)", @"4x (1440p)", @"5x (2400p)", @"6x (4K)"];
+}
+
+- (NSUInteger)savedResolutionIndex
+{
+    NSUInteger i = [ResolutionNames() indexOfObject:self.displayModeInfo[@"resolution"] ?: @""];
+    return i == NSNotFound ? 1 : i;     // 2x unless the user chose otherwise
+}
+
+- (NSArray<NSDictionary<NSString *, id> *> *)displayModes
+{
+    if (!_displayModes) {
+        NSMutableArray *modes = [NSMutableArray arrayWithObject:@{ OEGameCoreDisplayModeLabelKey : @"Internal Resolution" }];
+        NSUInteger saved = [self savedResolutionIndex];
+        [ResolutionNames() enumerateObjectsUsingBlock:^(NSString *name, NSUInteger i, BOOL *stop) {
+            [modes addObject:[@{ OEGameCoreDisplayModeNameKey : name,
+                                 OEGameCoreDisplayModePrefKeyNameKey : @"resolution",
+                                 OEGameCoreDisplayModeStateKey : @(i == saved) } mutableCopy]];
+        }];
+        _displayModes = modes;
+    }
+    return _displayModes;
+}
+
+- (void)changeDisplayWithMode:(NSString *)displayMode
+{
+    NSUInteger index = [ResolutionNames() indexOfObject:displayMode];
+    if (index == NSNotFound)
+        return;
+    for (NSMutableDictionary *mode in [self displayModes])
+        if (mode[OEGameCoreDisplayModeNameKey])
+            mode[OEGameCoreDisplayModeStateKey] = @([mode[OEGameCoreDisplayModeNameKey] isEqual:displayMode]);
+    dol.set_scale((int)index + 1);
+}
+
 - (void)resetEmulation
 {
     dol.reset();
@@ -205,8 +267,8 @@ static bool resolveBridge(const char *path, const char **problem)
 - (OEIntSize)bufferSize { return OEIntSizeMake(VIDEO_W, VIDEO_H); }
 - (OEIntRect)screenRect { return _screenRect; }
 - (OEIntSize)aspectSize { return _aspectSize; }
-- (uint32_t)pixelFormat { return OEPixelFormat_BGRA; }
-- (uint32_t)pixelType { return OEPixelType_UNSIGNED_INT_8_8_8_8_REV; }
+- (uint32_t)pixelFormat { return OEPixelFormat_RGBA; }
+- (uint32_t)pixelType { return OEPixelType_UNSIGNED_INT_8_8_8_8_REV; }   // bytes in memory: R, G, B, A
 - (NSTimeInterval)frameInterval { return 60.0; }
 - (NSUInteger)channelCount { return 2; }
 - (double)audioSampleRate { return _sampleRate; }
@@ -255,14 +317,14 @@ static int controlForButton(OEGCButton button)
 {
     int control = controlForButton(button);
     if (control >= 0 && player >= 1 && player <= MAX_PORTS)
-        dol.set_input((int)player - 1, control, 1.0f);
+        setButton((int)player - 1, control, true);
 }
 
 - (oneway void)didReleaseGCButton:(OEGCButton)button forPlayer:(NSUInteger)player
 {
     int control = controlForButton(button);
     if (control >= 0 && player >= 1 && player <= MAX_PORTS)
-        dol.set_input((int)player - 1, control, 0.0f);
+        setButton((int)player - 1, control, false);
 }
 
 - (oneway void)didMoveGCJoystickDirection:(OEGCButton)button withValue:(CGFloat)value forPlayer:(NSUInteger)player
@@ -278,6 +340,56 @@ static int controlForButton(OEGCButton button)
     float y = _stick[port][base + 0] - _stick[port][base + 1];
     dol.set_input((int)port, base ? OE_GC_C_X : OE_GC_MAIN_X, x);
     dol.set_input((int)port, base ? OE_GC_C_Y : OE_GC_MAIN_Y, y);
+}
+
+#pragma mark - Wii input
+
+static int controlForWiiButton(OEWiiButton button)
+{
+    switch (button) {
+    case OEWiiButtonUp:     return OE_WII_UP;
+    case OEWiiButtonDown:   return OE_WII_DOWN;
+    case OEWiiButtonLeft:   return OE_WII_LEFT;
+    case OEWiiButtonRight:  return OE_WII_RIGHT;
+    case OEWiiButtonA:      return OE_WII_A;
+    case OEWiiButtonB:      return OE_WII_B;
+    case OEWiiButtonOne:    return OE_WII_ONE;
+    case OEWiiButtonTwo:    return OE_WII_TWO;
+    case OEWiiButtonMinus:  return OE_WII_MINUS;
+    case OEWiiButtonPlus:   return OE_WII_PLUS;
+    case OEWiiButtonHome:   return OE_WII_HOME;
+    case OEWiiButtonC:      return OE_WII_C;
+    case OEWiiButtonZ:      return OE_WII_Z;
+    case OEWiiButtonShake:  return OE_WII_SHAKE;
+    default:                return -1;
+    }
+}
+
+- (oneway void)didPushWiiButton:(OEWiiButton)button forPlayer:(NSUInteger)player
+{
+    int control = controlForWiiButton(button);
+    if (control >= 0 && player >= 1 && player <= MAX_PORTS)
+        setButton((int)player - 1, control, true);
+}
+
+- (oneway void)didReleaseWiiButton:(OEWiiButton)button forPlayer:(NSUInteger)player
+{
+    int control = controlForWiiButton(button);
+    if (control >= 0 && player >= 1 && player <= MAX_PORTS)
+        setButton((int)player - 1, control, false);
+}
+
+- (oneway void)didMoveWiiJoystickDirection:(OEWiiButton)button withValue:(CGFloat)value forPlayer:(NSUInteger)player
+{
+    if (player < 1 || player > MAX_PORTS || button < OEWiiAnalogUp || button > OEWiiPointerRight)
+        return;
+    NSUInteger port = player - 1;
+    int index = button - OEWiiAnalogUp;         // 0-3 Nunchuk stick, 4-7 pointer (up, down, left, right)
+    _wiiAxis[port][index] = (float)value;
+
+    int base = index < 4 ? 0 : 4;
+    dol.set_input((int)port, base ? OE_WII_PTR_X : OE_WII_NUN_X, _wiiAxis[port][base + 3] - _wiiAxis[port][base + 2]);
+    dol.set_input((int)port, base ? OE_WII_PTR_Y : OE_WII_NUN_Y, _wiiAxis[port][base + 0] - _wiiAxis[port][base + 1]);
 }
 
 @end
