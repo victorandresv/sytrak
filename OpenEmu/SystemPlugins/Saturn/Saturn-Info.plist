@@ -199,6 +199,7 @@
 	<array>
 		<string>cue</string>
 		<string>ccd</string>
+		<string>chd</string>
 		<string>m3u</string>
 	</array>
 	<key>OEGenericControlNamesKey</key>

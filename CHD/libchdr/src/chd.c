@@ -559,9 +559,10 @@ void lzma_codec_free(void* codec)
 	lzma_codec_data* lzma_codec = (lzma_codec_data*) codec;
 	lzma_allocator* alloc = &lzma_codec->allocator;
 
-	/* free memory */
-	lzma_allocator_free(alloc);
+	/* free memory: LzmaDec_Free releases through the allocator, so it must run
+	   before the allocator frees its blocks (the other order wrote to freed memory) */
 	LzmaDec_Free(&lzma_codec->decoder, (ISzAlloc*)&lzma_codec->allocator);
+	lzma_allocator_free(alloc);
 }
 
 
