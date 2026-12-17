@@ -55,9 +55,6 @@
 [submodule "mGBA"]
 	path = mGBA
 	url = ../../OpenEmu/mGBA-Core.git
-[submodule "BSNES"]
-	path = BSNES
-	url = ../../OpenEmu/BSNES-Core.git
 [submodule "XADMaster"]
 	path = Vendor/XADMaster
 	url = https://github.com/MacPaw/XADMaster
@@ -70,9 +67,6 @@
 [submodule "DeSmuME"]
 	path = DeSmuME
 	url = ../../OpenEmu/DeSmuME-Core.git
-[submodule "picodrive"]
-	path = picodrive
-	url = ../../OpenEmu/picodrive.git
 [submodule "Flycast/flycast"]
 	path = Flycast/flycast
 	url = https://github.com/flyinghead/flycast
@@ -81,6 +75,21 @@
 	url = https://github.com/dolphin-emu/dolphin.git
 	ignore = dirty
 	shallow = true
-[submodule "OpenEmu-Shaders/3rdparty/SPIRV"]
-	path = OpenEmu-Shaders/3rdparty/SPIRV
-	url = https://github.com/stuartcarnie/SwiftSPIRV-Cross.git
+[submodule "BSNES/bsnes"]
+	path = BSNES/bsnes
+	url = https://github.com/bsnes-emu/bsnes.git
+[submodule "picodrive/cpu/cyclone"]
+	path = picodrive/cpu/cyclone
+	url = https://github.com/notaz/cyclone68000.git
+[submodule "picodrive/platform/libpicofe"]
+	path = picodrive/platform/libpicofe
+	url = https://github.com/notaz/libpicofe.git
+[submodule "OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/SPIRV-Cross"]
+	path = OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/SPIRV-Cross
+	url = https://github.com/KhronosGroup/SPIRV-Cross.git
+[submodule "OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/SPIRV-Tools"]
+	path = OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/SPIRV-Tools
+	url = https://github.com/KhronosGroup/SPIRV-Tools.git
+[submodule "OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/glslang"]
+	path = OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/glslang
+	url = https://github.com/KhronosGroup/glslang.git
