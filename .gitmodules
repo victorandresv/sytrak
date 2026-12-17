@@ -93,3 +93,8 @@
 [submodule "OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/glslang"]
 	path = OpenEmu-Shaders/3rdparty/SPIRV/3rdparty/glslang
 	url = https://github.com/KhronosGroup/glslang.git
+[submodule "PS2/armsx2"]
+	path = PS2/armsx2
+	url = https://github.com/ARMSX2/ARMSX2.git
+	ignore = dirty
+	shallow = true

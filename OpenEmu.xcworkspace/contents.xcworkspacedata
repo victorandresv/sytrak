@@ -65,6 +65,9 @@
       location = "group:Dolphin/DolphinCC.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:PS2/PCSX2CC.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:Mupen64Plus/Mupen64Plus.xcodeproj">
    </FileRef>
    <FileRef

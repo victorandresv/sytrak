@@ -48,6 +48,7 @@ typedef struct {
     int64_t _hunkNumber;
     OECHDTrack *_tracks;
     NSUInteger _trackCount;
+    UInt64 _rawBytes;   // a CHD without CD track metadata is a DVD image: one data track of plain 2048-byte sectors
     BOOL _opened;
 }
 
@@ -94,8 +95,10 @@ typedef struct {
     for (size_t t = 0; t < sizeof(tags) / sizeof(tags[0]) && !tag; t++)
         if (chd_get_metadata(_chd, tags[t], 0, metadata, sizeof(metadata), 0, 0, 0) == CHDERR_NONE)
             tag = tags[t];
-    if (!tag)
+    if (!tag) {
+        _rawBytes = header->logicalbytes;
         return YES;
+    }
 
     UInt64 frameOffset = 0;   // in CHD frames; every track is padded to a multiple of CD_TRACK_PADDING
     for (UInt32 index = 0; chd_get_metadata(_chd, tag, index, metadata, sizeof(metadata), 0, 0, 0) == CHDERR_NONE; index++) {
@@ -141,7 +144,9 @@ typedef struct {
 
 - (NSUInteger)trackCount
 {
-    return [self open] ? _trackCount : 0;
+    if (![self open])
+        return 0;
+    return _rawBytes ? 1 : _trackCount;
 }
 
 - (NSData *)readDataInRange:(NSRange)dataRange
@@ -151,7 +156,29 @@ typedef struct {
 
 - (NSData *)readDataInRange:(NSRange)dataRange ofTrackAtIndex:(NSUInteger)index
 {
-    if (![self open] || index >= _trackCount || _tracks[index].sectorSize == 0)
+    if (![self open])
+        return [NSData data];
+
+    if (_rawBytes) {
+        // DVD image: the logical bytes are the data, nothing to skip between sectors.
+        if (index != 0 || dataRange.location + dataRange.length > _rawBytes)
+            return [NSData data];
+        NSMutableData *raw = [NSMutableData dataWithCapacity:dataRange.length];
+        for (UInt64 position = dataRange.location, end = position + dataRange.length; position < end;) {
+            int64_t hunkNumber = (int64_t)(position / _hunkBytes);
+            if (hunkNumber != _hunkNumber) {
+                if (chd_read(_chd, (UInt32)hunkNumber, _hunk) != CHDERR_NONE)
+                    return [NSData data];
+                _hunkNumber = hunkNumber;
+            }
+            UInt64 count = MIN(end - position, (UInt64)(_hunkBytes - position % _hunkBytes));
+            [raw appendBytes:_hunk + position % _hunkBytes length:(NSUInteger)count];
+            position += count;
+        }
+        return raw;
+    }
+
+    if (index >= _trackCount || _tracks[index].sectorSize == 0)
         return [NSData data];
 
     const OECHDTrack track = _tracks[index];
