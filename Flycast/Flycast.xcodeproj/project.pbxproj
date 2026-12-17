@@ -1,0 +1,239 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F1CA57000000000000000017 /* FlycastGameCore.mm in Sources */ = {isa = PBXBuildFile; fileRef = F1CA5700000000000000000D; };
+		F1CA57000000000000000014 /* OpenEmuBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA57000000000000000011; };
+		F1CA57000000000000000015 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA57000000000000000012; };
+		F1CA57000000000000000016 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA57000000000000000013; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F1CA5700000000000000000C /* FlycastGameCore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlycastGameCore.h; sourceTree = "<group>"; };
+		F1CA5700000000000000000D /* FlycastGameCore.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = FlycastGameCore.mm; sourceTree = "<group>"; };
+		F1CA5700000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1CA5700000000000000000F /* OEDCSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OEDCSystemResponderClient.h; path = ../OpenEmu/SystemPlugins/Dreamcast/OEDCSystemResponderClient.h; sourceTree = "<group>"; };
+		F1CA57000000000000000010 /* Flycast.oecoreplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Flycast.oecoreplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA57000000000000000011 /* OpenEmuBase.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OpenEmuBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA57000000000000000012 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
+		F1CA57000000000000000013 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F1CA57000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA57000000000000000014 /* OpenEmuBase.framework in Frameworks */,
+				F1CA57000000000000000015 /* OpenGL.framework in Frameworks */,
+				F1CA57000000000000000016 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F1CA57000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				F1CA57000000000000000003 /* Flycast */,
+				F1CA57000000000000000004 /* Frameworks */,
+				F1CA57000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1CA57000000000000000003 /* Flycast */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA5700000000000000000C /* FlycastGameCore.h */,
+				F1CA5700000000000000000D /* FlycastGameCore.mm */,
+				F1CA5700000000000000000F /* OEDCSystemResponderClient.h */,
+				F1CA5700000000000000000E /* Info.plist */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		F1CA57000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA57000000000000000011 /* OpenEmuBase.framework */,
+				F1CA57000000000000000012 /* OpenGL.framework */,
+				F1CA57000000000000000013 /* Cocoa.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F1CA57000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA57000000000000000010 /* Flycast.oecoreplugin */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F1CA57000000000000000006 /* Flycast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1CA5700000000000000001B /* Build configuration list for PBXNativeTarget "Flycast" */;
+			buildPhases = (
+				F1CA57000000000000000007 /* Sources */,
+				F1CA57000000000000000008 /* Frameworks */,
+				F1CA57000000000000000009 /* Build and bundle Flycast libretro */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Flycast;
+			productName = Flycast;
+			productReference = F1CA57000000000000000010 /* Flycast.oecoreplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F1CA57000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = F1CA57000000000000000018 /* Build configuration list for PBXProject "Flycast" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = F1CA57000000000000000002;
+			productRefGroup = F1CA57000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1CA57000000000000000006 /* Flycast */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F1CA57000000000000000009 /* Build and bundle Flycast libretro */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Build and bundle Flycast libretro";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -e\nexport PATH=/opt/homebrew/bin:/usr/local/bin:$PATH\nB=\"$SRCROOT/build\"\ncmake -S \"$SRCROOT/flycast\" -B \"$B\" -G Ninja -DLIBRETRO=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 -DUSE_VULKAN=OFF -DUSE_LUA=OFF -DUSE_BREAKPAD=OFF -DUSE_OPENMP=OFF -DUSE_HOST_LIBZIP=OFF -DUSE_DX9=OFF -DUSE_DX11=OFF > /dev/null\ncmake --build \"$B\"\nmkdir -p \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\ncp -f \"$B/flycast_libretro.dylib\" \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1CA57000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA57000000000000000017 /* FlycastGameCore.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F1CA57000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					GL_SILENCE_DEPRECATION,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/flycast/core/deps/libretro-common/include";
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+			name = Debug;
+		};
+		F1CA5700000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					GL_SILENCE_DEPRECATION,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/flycast/core/deps/libretro-common/include";
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F1CA5700000000000000001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Debug;
+		};
+		F1CA5700000000000000001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1CA57000000000000000018 /* Build configuration list for PBXProject "Flycast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA57000000000000000019 /* Debug */,
+				F1CA5700000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1CA5700000000000000001B /* Build configuration list for PBXNativeTarget "Flycast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA5700000000000000001C /* Debug */,
+				F1CA5700000000000000001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F1CA57000000000000000001 /* Project object */;
+}

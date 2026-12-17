@@ -25,7 +25,26 @@
  */
 
 #import "OEDCSystemController.h"
+#import <OpenEmuSystem/OECHDFile.h>
 
 @implementation OEDCSystemController
+
+// .chd is shared with the other disc systems, so recognise Dreamcast by the IP.BIN hardware ID.
+// A GD-ROM keeps it at the start of its high-density data track, so every data track is checked.
+- (OEFileSupport)canHandleFile:(__kindof OEFile *)file
+{
+    if (![file isKindOfClass:[OECHDFile class]])
+        return [super canHandleFile:file];
+
+    OECHDFile *chd = file;
+    NSData *hardwareID = [NSData dataWithBytes:"SEGA SEGAKATANA" length:15];
+    for (NSUInteger track = 0; track < chd.trackCount; track++) {
+        // 0x20 bytes cover the ID in both a cooked sector (offset 0) and a raw one (offset 0x10).
+        NSData *start = [chd readDataInRange:NSMakeRange(0, 0x20) ofTrackAtIndex:track];
+        if ([start rangeOfData:hardwareID options:0 range:NSMakeRange(0, start.length)].location != NSNotFound)
+            return OEFileSupportYes;
+    }
+    return OEFileSupportNo;
+}
 
 @end
