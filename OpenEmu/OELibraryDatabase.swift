@@ -577,10 +577,14 @@ final class OELibraryDatabase: NSObject {
     
     // MARK: - OpenVGDB Sync
     
+    // A lock on `syncThread` itself can't work here: the thread is replaced while the lock is held,
+    // so enter/exit hit different objects and the stale lock later aborts a new Thread's start.
+    private let syncThreadLock = NSLock()
+
     func startOpenVGDBSync() {
-        objc_sync_enter(syncThread)
-        defer { objc_sync_exit(syncThread) }
-        
+        syncThreadLock.lock()
+        defer { syncThreadLock.unlock() }
+
         if syncThread.isFinished {
             syncThread = makeSyncThread()
         }
