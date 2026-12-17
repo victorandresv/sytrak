@@ -98,3 +98,8 @@
 	url = https://github.com/ARMSX2/ARMSX2.git
 	ignore = dirty
 	shallow = true
+[submodule "WiiU/cemu"]
+	path = WiiU/cemu
+	url = https://github.com/cemu-project/Cemu.git
+	ignore = dirty
+	shallow = true

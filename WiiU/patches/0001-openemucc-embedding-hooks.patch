@@ -1,0 +1,242 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 936d19d..4495629 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -66,6 +66,11 @@ add_subdirectory(util)
+ add_subdirectory(imgui)
+ add_subdirectory(resource)
+ 
++# OpenEmuCC: optional out-of-tree embedding library (WiiU/embed)
++if(CEMU_EMBED_DIR)
++	add_subdirectory(${CEMU_EMBED_DIR} cemu_embed)
++endif()
++
+ add_executable(CemuBin
+ 	main.cpp
+ 	mainLLE.cpp
+diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalLayer.mm b/src/Cafe/HW/Latte/Renderer/Metal/MetalLayer.mm
+index 16a7aa6..c5ab3c0 100644
+--- a/src/Cafe/HW/Latte/Renderer/Metal/MetalLayer.mm
++++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalLayer.mm
+@@ -4,6 +4,13 @@
+ 
+ void* CreateMetalLayer(void* handle, float& scaleX, float& scaleY)
+ {
++	if (!handle)
++	{
++		// OpenEmuCC: no window, render into a standalone layer
++		scaleX = scaleY = 1.0f;
++		return (void*)CFRetain((__bridge CFTypeRef)[CAMetalLayer layer]);
++	}
++
+ 	NSView* view = (NSView*)handle;
+ 
+ 	MetalView* childView = [[MetalView alloc] initWithFrame:view.bounds];
+diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.cpp b/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.cpp
+index ddc9417..dc67eb5 100644
+--- a/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.cpp
++++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.cpp
+@@ -3,6 +3,8 @@
+ 
+ #include "gui/interface/WindowSystem.h"
+ 
++extern void (*g_metalFrameSink)(const void*, uint32, uint32, uint32, bool, void*); // OpenEmuCC, see MetalRenderer.cpp
++
+ MetalLayerHandle::MetalLayerHandle(MTL::Device* device, const Vector2i& size, bool mainWindow)
+ {
+     const auto& windowInfo = (mainWindow ? WindowSystem::GetWindowInfo().window_main : WindowSystem::GetWindowInfo().window_pad);
+@@ -10,7 +12,7 @@ MetalLayerHandle::MetalLayerHandle(MTL::Device* device, const Vector2i& size, bo
+     m_layer = (CA::MetalLayer*)CreateMetalLayer(windowInfo.surface, m_layerScaleX, m_layerScaleY);
+     m_layer->setDevice(device);
+     m_layer->setDrawableSize(CGSize{(float)size.x * m_layerScaleX, (float)size.y * m_layerScaleY});
+-    m_layer->setFramebufferOnly(true);
++    m_layer->setFramebufferOnly(g_metalFrameSink == nullptr);
+ }
+ 
+ MetalLayerHandle::~MetalLayerHandle()
+diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
+index a34ae2c..e1e0735 100644
+--- a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
++++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
+@@ -2320,13 +2320,38 @@ void MetalRenderer::CopyBufferToBuffer(MTL::Buffer* src, uint32 srcOffset, MTL::
+     //}
+ }
+ 
++MetalFrameSink g_metalFrameSink = nullptr;
++void* g_metalFrameSinkUser = nullptr;
++
+ void MetalRenderer::SwapBuffer(bool mainWindow)
+ {
+     if (!AcquireDrawable(mainWindow))
+         return;
+ 
++    auto& layerHandle = GetLayer(mainWindow);
++    if (g_metalFrameSink)
++    {
++        // OpenEmuCC: copy the finished frame into a shared buffer and hand it to the sink once the GPU is done.
++        // ponytail: ring of 4 buffers, a sink slower than 4 in-flight frames could see a newer frame overwrite its data.
++        MTL::Texture* tex = layerHandle.GetDrawable()->texture();
++        const uint32 w = (uint32)tex->width(), h = (uint32)tex->height(), stride = w * 4;
++        const size_t bytes = (size_t)stride * h;
++        MTL::Buffer*& buf = m_frameCaptureBuffers[m_frameCaptureIndex++ % 4];
++        if (!buf || buf->length() < bytes)
++        {
++            if (buf)
++                buf->release();
++            buf = m_device->newBuffer(bytes, MTL::ResourceStorageModeShared);
++        }
++        GetBlitCommandEncoder()->copyFromTexture(tex, 0, 0, MTL::Origin(0, 0, 0), MTL::Size(w, h, 1), buf, 0, stride, bytes);
++        MTL::Buffer* captured = buf;
++        const MetalFrameSink sink = g_metalFrameSink;
++        void* const user = g_metalFrameSinkUser;
++        GetCommandBuffer()->addCompletedHandler([=](MTL::CommandBuffer*) { sink(captured->contents(), w, h, stride, mainWindow, user); });
++    }
++
+     auto commandBuffer = GetCommandBuffer();
+-    GetLayer(mainWindow).PresentDrawable(commandBuffer);
++    layerHandle.PresentDrawable(commandBuffer);
+ }
+ 
+ void MetalRenderer::EnsureImGuiBackend()
+diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.h b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.h
+index 81d9f4a..d92ccda 100644
+--- a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.h
++++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.h
+@@ -136,6 +136,12 @@ enum class MetalEncoderType
+     Blit,
+ };
+ 
++// OpenEmuCC: receives every presented frame as BGRA8 pixels, called on a Metal completion thread.
++// When null (stock behaviour) nothing is captured.
++using MetalFrameSink = void (*)(const void* pixels, uint32 width, uint32 height, uint32 bytesPerRow, bool mainWindow, void* user);
++extern MetalFrameSink g_metalFrameSink;
++extern void* g_metalFrameSinkUser;
++
+ class MetalRenderer : public Renderer
+ {
+ public:
+@@ -466,6 +472,9 @@ public:
+ 
+ private:
+ 	MetalLayerHandle m_mainLayer;
++	// OpenEmuCC: ring of shared buffers used to read presented frames back to the CPU
++	MTL::Buffer* m_frameCaptureBuffers[4] = {};
++	uint32 m_frameCaptureIndex = 0;
+ 	MetalLayerHandle m_padLayer;
+ 
+ 	MetalPerformanceMonitor m_performanceMonitor;
+diff --git a/src/Cafe/TitleList/TitleList.cpp b/src/Cafe/TitleList/TitleList.cpp
+index 7b75fac..224f99d 100644
+--- a/src/Cafe/TitleList/TitleList.cpp
++++ b/src/Cafe/TitleList/TitleList.cpp
+@@ -178,6 +178,7 @@ void CafeTitleList::Refresh()
+ 			sTLRefreshWorker.join();
+ 		sTLRefreshWorkerActive = true;
+ 		sTLRefreshWorker = std::thread(RefreshWorkerThread);
++		sTLRefreshWorker.detach(); // OpenEmuCC: a finished but unjoined static std::thread calls std::terminate at exit
+ 	}
+ 	sTLIsScanMandatory = false;
+ }
+diff --git a/src/Common/CafeStaticVar.cpp b/src/Common/CafeStaticVar.cpp
+index 22bb124..5ab0ad5 100644
+--- a/src/Common/CafeStaticVar.cpp
++++ b/src/Common/CafeStaticVar.cpp
+@@ -13,13 +13,15 @@ namespace
+ 
+ 	std::unique_ptr<VHeap> s_iosuStaticDataHeap{};
+ 	std::set<CafeStaticData*> s_iosuStaticDataBlocks;
+-	std::mutex s_cafeStaticDataMutex;
++	// OpenEmuCC: never destroyed. Other statics lock it from their destructors at exit and static destruction order
++	// (different in a dylib) can destroy a plain global mutex first, which throws "mutex lock failed".
++	std::mutex& CafeStaticDataMutex() { static std::mutex* m = new std::mutex; return *m; }
+ }
+ 
+ CafeStaticVarBase::CafeStaticVarBase(CafeStaticData& owner, uint32 size, uint32 alignment)
+ 	: m_owner(&owner), m_size(size), m_alignment(alignment)
+ {
+-	std::unique_lock _l(s_cafeStaticDataMutex);
++	std::unique_lock _l(CafeStaticDataMutex());
+ 	if (!owner.m_vars)
+ 		owner.m_vars = new std::vector<CafeStaticVarBase*>();
+ 	owner.m_vars->push_back(this);
+@@ -27,7 +29,7 @@ CafeStaticVarBase::CafeStaticVarBase(CafeStaticData& owner, uint32 size, uint32
+ 
+ CafeStaticVarBase::~CafeStaticVarBase()
+ {
+-	std::unique_lock _l(s_cafeStaticDataMutex);
++	std::unique_lock _l(CafeStaticDataMutex());
+ 	if (m_owner)
+ 	{
+ 		cemu_assert(!m_owner->IsAllocated());
+@@ -37,7 +39,7 @@ CafeStaticVarBase::~CafeStaticVarBase()
+ 
+ bool CafeStaticData::HasAnyAllocations()
+ {
+-	std::unique_lock _l(s_cafeStaticDataMutex);
++	std::unique_lock _l(CafeStaticDataMutex());
+ 	return !s_iosuStaticDataBlocks.empty();
+ }
+ 
+@@ -46,7 +48,7 @@ void coreinit_freeToSysArea(MPTR mem);
+ 
+ void CafeStaticData::Allocate()
+ {
+-	std::unique_lock _l(s_cafeStaticDataMutex);
++	std::unique_lock _l(CafeStaticDataMutex());
+ 	if (!m_vars)
+ 		return; // empty
+ 	// register this static block
+@@ -93,7 +95,7 @@ void CafeStaticData::Allocate()
+ 
+ void CafeStaticData::Deallocate()
+ {
+-	std::unique_lock _l(s_cafeStaticDataMutex);
++	std::unique_lock _l(CafeStaticDataMutex());
+ 	if (!m_vars)
+ 		return; // empty
+ 	cemu_assert(m_allocation);
+@@ -113,7 +115,7 @@ void CafeStaticData::Deallocate()
+ 
+ CafeStaticData::~CafeStaticData()
+ {
+-	std::unique_lock _l(s_cafeStaticDataMutex);
++	std::unique_lock _l(CafeStaticDataMutex());
+ 	for (auto& it : *m_vars)
+ 		it->m_owner = nullptr;
+ 	delete m_vars;
+diff --git a/src/audio/IAudioAPI.cpp b/src/audio/IAudioAPI.cpp
+index dc266ee..92818af 100644
+--- a/src/audio/IAudioAPI.cpp
++++ b/src/audio/IAudioAPI.cpp
+@@ -17,6 +17,7 @@ AudioAPIPtr g_portalAudio;
+ std::atomic_int32_t g_padVolume = 0;
+ 
+ uint32 IAudioAPI::s_audioDelay = 2;
++AudioAPIPtr (*g_embedAudioFactory)(IAudioAPI::AudioType, sint32, sint32, sint32, sint32) = nullptr;
+ std::array<bool, IAudioAPI::AudioAPIEnd> IAudioAPI::s_availableApis{};
+ 
+ IAudioAPI::IAudioAPI(uint32 samplerate, uint32 channels, uint32 samples_per_block, uint32 bits_per_sample)
+@@ -106,6 +107,9 @@ AudioAPIPtr IAudioAPI::CreateDeviceFromConfig(AudioType type, sint32 rate, sint3
+ 
+ AudioAPIPtr IAudioAPI::CreateDeviceFromConfig(AudioType type, sint32 rate, sint32 channels, sint32 samples_per_block, sint32 bits_per_sample)
+ {
++	if (g_embedAudioFactory)
++		return g_embedAudioFactory(type, rate, channels, samples_per_block, bits_per_sample);
++
+ 	AudioAPIPtr audioAPIDev;
+ 
+ 	auto& config = GetConfig();
+diff --git a/src/audio/IAudioAPI.h b/src/audio/IAudioAPI.h
+index 34df421..654fde9 100644
+--- a/src/audio/IAudioAPI.h
++++ b/src/audio/IAudioAPI.h
+@@ -100,6 +100,9 @@ private:
+ };
+ 
+ using AudioAPIPtr = std::unique_ptr<IAudioAPI>;
++
++// OpenEmuCC: when set, replaces the configured audio backend (see WiiU/embed)
++extern AudioAPIPtr (*g_embedAudioFactory)(IAudioAPI::AudioType type, sint32 rate, sint32 channels, sint32 samplesPerBlock, sint32 bitsPerSample);
+ extern std::shared_mutex g_audioMutex;
+ extern AudioAPIPtr g_tvAudio;
+ 
