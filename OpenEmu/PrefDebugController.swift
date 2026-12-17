@@ -460,7 +460,7 @@ final class PrefDebugController: NSViewController {
                         if let location = location {
                             
                             let tmpDir = FileManager.default.temporaryDirectory
-                                .appendingPathComponent("org.openemu.OpenEmu", isDirectory: true)
+                                .appendingPathComponent("org.openemu.OpenEmuCC", isDirectory: true)
                                 .appendingPathComponent(UUID().uuidString, isDirectory: true)
                             
                             ArchiveHelper.decompressFileInArchive(at: location, toDirectory: tmpDir)

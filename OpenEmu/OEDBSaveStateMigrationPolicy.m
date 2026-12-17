@@ -91,7 +91,7 @@ NS_ASSUME_NONNULL_BEGIN
 
     NSString *saveStateFolderName = @"Save States";
     NSURL    *result = [[NSFileManager defaultManager] URLForDirectory:NSApplicationSupportDirectory inDomain:NSUserDomainMask appropriateForURL:nil create:NO error:nil];
-    result = [result URLByAppendingPathComponent:@"OpenEmu" isDirectory:YES];
+    result = [result URLByAppendingPathComponent:@"OpenEmuCC" isDirectory:YES];
     result = [result URLByAppendingPathComponent:saveStateFolderName isDirectory:YES];
 
     return result.standardizedURL;

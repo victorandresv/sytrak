@@ -24,6 +24,7 @@
 
 import Foundation
 import OpenEmuKit
+import os
 
 extension Notification.Name {
     // The notification raised whenenever the preset changes for a ShaderControl object.
@@ -150,6 +151,7 @@ public class ShaderControl: NSObject {
         
         helper?.setShaderURL(shader.url, parameters: params) { error in
             if let error = error {
+                os_log(.error, log: .default, "Failed to change shader to %{public}@: %{public}@", shader.name, String(describing: error))
                 handler?(error)
                 return
             }

@@ -118,9 +118,9 @@
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.4.1</string>
+	<string>2.5</string>
 	<key>CFBundleVersion</key>
-	<string>2.4.1</string>
+	<string>2.5</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.games</string>
 	<key>NSPrefersDisplaySafeAreaCompatibilityMode</key>
@@ -145,15 +145,13 @@
 	<key>OEBuildVersion</key>
 	<string></string>
 	<key>OEBundlePath</key>
-	<string>~/Library/Application Support/OpenEmu/Cores/</string>
+	<string>~/Library/Application Support/OpenEmuCC/Cores/</string>
 	<key>OECoreListURL</key>
 	<string>https://raw.github.com/OpenEmu/OpenEmu-Update/master/oecores.xml</string>
 	<key>OELongBuildVersion</key>
 	<string></string>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
-	<key>SUFeedURL</key>
-	<string>https://raw.github.com/OpenEmu/OpenEmu-Update/master/appcast.xml</string>
+	<false/>
 	<key>SUPublicDSAKeyFile</key>
 	<string>dsa_pub.pem</string>
 	<key>SUPublicEDKey</key>

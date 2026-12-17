@@ -30,16 +30,13 @@
 
 - (OEFileSupport)canHandleFile:(__kindof OEFile *)file
 {
-    if (![file isKindOfClass:[OECUESheet class]])
+    if (![file isKindOfClass:[OECUESheet class]] && ![file isKindOfClass:[OECHDFile class]])
         return OEFileSupportNo;
 
-    OECUESheet *cueSheet = file;
-    NSURL *dataTrackURL = cueSheet.dataTrackFileURL;
+    NSLog(@"SCD data track: %@", file.dataTrackFileURL);
 
-    NSLog(@"SCD data track: %@", dataTrackURL);
-
-    NSString *dataTrackString = [cueSheet readASCIIStringInRange:NSMakeRange(0, 16)];
-    NSString *otherDataTrackString = [cueSheet readASCIIStringInRange:NSMakeRange(0x10, 16)];
+    NSString *dataTrackString = [file readASCIIStringInRange:NSMakeRange(0, 16)];
+    NSString *otherDataTrackString = [file readASCIIStringInRange:NSMakeRange(0x10, 16)];
     NSLog(@"'%@'", dataTrackString);
     NSLog(@"'%@'", otherDataTrackString);
     NSArray *dataTrackList = @[ @"SEGADISCSYSTEM  ", @"SEGABOOTDISC    ", @"SEGADISC        ", @"SEGADATADISC    " ];
@@ -55,7 +52,7 @@
 
 - (NSString *)headerLookupForFile:(__kindof OEFile *)file
 {
-    if (![file isKindOfClass:[OECUESheet class]])
+    if (![file isKindOfClass:[OECUESheet class]] && ![file isKindOfClass:[OECHDFile class]])
         return nil;
 
     // Read both offsets because of various dumps

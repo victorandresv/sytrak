@@ -14,6 +14,9 @@
       location = "group:OpenEmu-SDK/OpenEmu-SDK.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:CHD/CHD.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:4DO/4DO.xcodeproj">
    </FileRef>
    <FileRef

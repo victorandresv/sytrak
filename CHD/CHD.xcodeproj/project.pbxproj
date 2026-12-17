@@ -1,0 +1,282 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		51C747646E6CB5D175500BB4 /* bitstream.c in Sources */ = {isa = PBXBuildFile; fileRef = 244595E12725AD521DDAC1A8 /* bitstream.c */; };
+		36A1D07E99FE81CC9BE56B26 /* cdrom.c in Sources */ = {isa = PBXBuildFile; fileRef = 8A33D5F8254C6A30080C5E00 /* cdrom.c */; };
+		F573AD874449AD5CB54D2A0C /* chd.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D906544CC5F6CECDA82D02C /* chd.c */; };
+		765276FA89158853F63ADC3F /* flac.c in Sources */ = {isa = PBXBuildFile; fileRef = 3C1A3D75C0B33BE4574B27AE /* flac.c */; };
+		EAD9E542C76C56AD9E01EC2C /* huffman.c in Sources */ = {isa = PBXBuildFile; fileRef = F59BCEB131744D32605029C4 /* huffman.c */; };
+		1F22AA9784090129B98392F3 /* LzFind.c in Sources */ = {isa = PBXBuildFile; fileRef = 0208D5D1802EB5C096D0E627 /* LzFind.c */; };
+		96FD7F60057397084084F429 /* LzmaDec.c in Sources */ = {isa = PBXBuildFile; fileRef = D209B6FC64B64510C7DEB1BB /* LzmaDec.c */; };
+		B0F228010B310D34793ED6AF /* LzmaEnc.c in Sources */ = {isa = PBXBuildFile; fileRef = 65A0933FA9E1D7FF7871B93D /* LzmaEnc.c */; };
+		DB4D60028F42ABD17C1B32D6 /* bitmath.c in Sources */ = {isa = PBXBuildFile; fileRef = BDE9CCD25CE92BD692D904AD /* bitmath.c */; };
+		AECCC85F9418A147B41E1D3C /* bitreader.c in Sources */ = {isa = PBXBuildFile; fileRef = CF85D53A056A70BBD437B02B /* bitreader.c */; };
+		72A606258D55904C25A29135 /* cpu.c in Sources */ = {isa = PBXBuildFile; fileRef = 06DE80B9ED154779C5B5FCEC /* cpu.c */; };
+		21DEB4251DCECE701C32B158 /* crc.c in Sources */ = {isa = PBXBuildFile; fileRef = B4C667F943FCBBAB94F89A3D /* crc.c */; };
+		366C22BDA16ADB512125CA8F /* fixed.c in Sources */ = {isa = PBXBuildFile; fileRef = 0B491665B3F07457D9DCFA3F /* fixed.c */; };
+		06E287D436D098C609075D63 /* float.c in Sources */ = {isa = PBXBuildFile; fileRef = 1A7D1D8A6E833624067AB8A1 /* float.c */; };
+		E8FE2A41F4C59396A0A82D18 /* format.c in Sources */ = {isa = PBXBuildFile; fileRef = E6D9E23EE221CE635778A96F /* format.c */; };
+		4A1997E6DD2D0143C68BADE4 /* lpc.c in Sources */ = {isa = PBXBuildFile; fileRef = 4429FA34AA815D4D908FA5D9 /* lpc.c */; };
+		7B92A5B5039618537FE4613C /* md5.c in Sources */ = {isa = PBXBuildFile; fileRef = 40AAA1A124F913B3FF2351D5 /* md5.c */; };
+		977951949F8377353395BEFC /* memory.c in Sources */ = {isa = PBXBuildFile; fileRef = 9396EF676A9FB2DC4C77B86A /* memory.c */; };
+		870AC18C789DC3891DD4AC92 /* stream_decoder.c in Sources */ = {isa = PBXBuildFile; fileRef = 6635C42C212D5BBF5ED01306 /* stream_decoder.c */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		244595E12725AD521DDAC1A8 /* bitstream.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/src/bitstream.c; sourceTree = "<group>"; };
+		8A33D5F8254C6A30080C5E00 /* cdrom.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/src/cdrom.c; sourceTree = "<group>"; };
+		1D906544CC5F6CECDA82D02C /* chd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/src/chd.c; sourceTree = "<group>"; };
+		3C1A3D75C0B33BE4574B27AE /* flac.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/src/flac.c; sourceTree = "<group>"; };
+		F59BCEB131744D32605029C4 /* huffman.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/src/huffman.c; sourceTree = "<group>"; };
+		0208D5D1802EB5C096D0E627 /* LzFind.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/lzma/LzFind.c; sourceTree = "<group>"; };
+		D209B6FC64B64510C7DEB1BB /* LzmaDec.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/lzma/LzmaDec.c; sourceTree = "<group>"; };
+		65A0933FA9E1D7FF7871B93D /* LzmaEnc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/lzma/LzmaEnc.c; sourceTree = "<group>"; };
+		BDE9CCD25CE92BD692D904AD /* bitmath.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/bitmath.c; sourceTree = "<group>"; };
+		CF85D53A056A70BBD437B02B /* bitreader.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/bitreader.c; sourceTree = "<group>"; };
+		06DE80B9ED154779C5B5FCEC /* cpu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/cpu.c; sourceTree = "<group>"; };
+		B4C667F943FCBBAB94F89A3D /* crc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/crc.c; sourceTree = "<group>"; };
+		0B491665B3F07457D9DCFA3F /* fixed.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/fixed.c; sourceTree = "<group>"; };
+		1A7D1D8A6E833624067AB8A1 /* float.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/float.c; sourceTree = "<group>"; };
+		E6D9E23EE221CE635778A96F /* format.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/format.c; sourceTree = "<group>"; };
+		4429FA34AA815D4D908FA5D9 /* lpc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/lpc.c; sourceTree = "<group>"; };
+		40AAA1A124F913B3FF2351D5 /* md5.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/md5.c; sourceTree = "<group>"; };
+		9396EF676A9FB2DC4C77B86A /* memory.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/memory.c; sourceTree = "<group>"; };
+		6635C42C212D5BBF5ED01306 /* stream_decoder.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libchdr/deps/libFLAC/stream_decoder.c; sourceTree = "<group>"; };
+		F5BF48AA40CAD7891EB709FC /* libchdr.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libchdr.a; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DAF6AA633395B1B76148E35B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				D8DBA3F9900DD17689CA0C4D /* libchdr */,
+				A8CBE22D73EBCC4E5F27B59C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D8DBA3F9900DD17689CA0C4D /* libchdr */ = {
+			isa = PBXGroup;
+			children = (
+				244595E12725AD521DDAC1A8 /* bitstream.c */,
+				8A33D5F8254C6A30080C5E00 /* cdrom.c */,
+				1D906544CC5F6CECDA82D02C /* chd.c */,
+				3C1A3D75C0B33BE4574B27AE /* flac.c */,
+				F59BCEB131744D32605029C4 /* huffman.c */,
+				0208D5D1802EB5C096D0E627 /* LzFind.c */,
+				D209B6FC64B64510C7DEB1BB /* LzmaDec.c */,
+				65A0933FA9E1D7FF7871B93D /* LzmaEnc.c */,
+				BDE9CCD25CE92BD692D904AD /* bitmath.c */,
+				CF85D53A056A70BBD437B02B /* bitreader.c */,
+				06DE80B9ED154779C5B5FCEC /* cpu.c */,
+				B4C667F943FCBBAB94F89A3D /* crc.c */,
+				0B491665B3F07457D9DCFA3F /* fixed.c */,
+				1A7D1D8A6E833624067AB8A1 /* float.c */,
+				E6D9E23EE221CE635778A96F /* format.c */,
+				4429FA34AA815D4D908FA5D9 /* lpc.c */,
+				40AAA1A124F913B3FF2351D5 /* md5.c */,
+				9396EF676A9FB2DC4C77B86A /* memory.c */,
+				6635C42C212D5BBF5ED01306 /* stream_decoder.c */,
+			);
+			name = libchdr;
+			sourceTree = "<group>";
+		};
+		A8CBE22D73EBCC4E5F27B59C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* libchdr.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* chdr */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD7B903BF5B76A92FBB9FF44;
+			buildPhases = (
+				0F78FE532035D122ED352DBA /* Sources */,
+				DAF6AA633395B1B76148E35B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = chdr;
+			productName = chdr;
+			productReference = F5BF48AA40CAD7891EB709FC /* libchdr.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 6274E0C0E588DD8101015FC3;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			productRefGroup = A8CBE22D73EBCC4E5F27B59C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* chdr */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0F78FE532035D122ED352DBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51C747646E6CB5D175500BB4 /* bitstream.c in Sources */,
+				36A1D07E99FE81CC9BE56B26 /* cdrom.c in Sources */,
+				F573AD874449AD5CB54D2A0C /* chd.c in Sources */,
+				765276FA89158853F63ADC3F /* flac.c in Sources */,
+				EAD9E542C76C56AD9E01EC2C /* huffman.c in Sources */,
+				1F22AA9784090129B98392F3 /* LzFind.c in Sources */,
+				96FD7F60057397084084F429 /* LzmaDec.c in Sources */,
+				B0F228010B310D34793ED6AF /* LzmaEnc.c in Sources */,
+				DB4D60028F42ABD17C1B32D6 /* bitmath.c in Sources */,
+				AECCC85F9418A147B41E1D3C /* bitreader.c in Sources */,
+				72A606258D55904C25A29135 /* cpu.c in Sources */,
+				21DEB4251DCECE701C32B158 /* crc.c in Sources */,
+				366C22BDA16ADB512125CA8F /* fixed.c in Sources */,
+				06E287D436D098C609075D63 /* float.c in Sources */,
+				E8FE2A41F4C59396A0A82D18 /* format.c in Sources */,
+				4A1997E6DD2D0143C68BADE4 /* lpc.c in Sources */,
+				7B92A5B5039618537FE4613C /* md5.c in Sources */,
+				977951949F8377353395BEFC /* memory.c in Sources */,
+				870AC18C789DC3891DD4AC92 /* stream_decoder.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		06DB87319F2818D2126BDA3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_INHIBIT_ALL_WARNINGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		EAEC4ABA75D5863313556F12 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_INHIBIT_ALL_WARNINGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		968426D8A36492C5C326175F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"_7ZIP_ST=1",
+					"HAVE_SYS_PARAM_H=1",
+					"FLAC__NO_DLL=1",
+					"HAVE_LROUND=1",
+					"FLAC__NO_ASM=1",
+					"FLAC__HAS_OGG=0",
+					"HAVE_STDINT_H=1",
+					"PACKAGE_VERSION=\\\"1.3.3\\\"",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/libchdr/src",
+					"$(SRCROOT)/libchdr/deps/lzma",
+					"$(SRCROOT)/libchdr/deps/libFLAC/include",
+				);
+				PRODUCT_NAME = chdr;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		038CE5F9D645F2DABC3BB617 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"_7ZIP_ST=1",
+					"HAVE_SYS_PARAM_H=1",
+					"FLAC__NO_DLL=1",
+					"HAVE_LROUND=1",
+					"FLAC__NO_ASM=1",
+					"FLAC__HAS_OGG=0",
+					"HAVE_STDINT_H=1",
+					"PACKAGE_VERSION=\\\"1.3.3\\\"",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/libchdr/src",
+					"$(SRCROOT)/libchdr/deps/lzma",
+					"$(SRCROOT)/libchdr/deps/libFLAC/include",
+				);
+				PRODUCT_NAME = chdr;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6274E0C0E588DD8101015FC3 /* Build configuration list for PBXProject "CHD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06DB87319F2818D2126BDA3E /* Debug */,
+				EAEC4ABA75D5863313556F12 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DD7B903BF5B76A92FBB9FF44 /* Build configuration list for PBXNativeTarget "chdr" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				968426D8A36492C5C326175F /* Debug */,
+				038CE5F9D645F2DABC3BB617 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

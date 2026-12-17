@@ -32,18 +32,18 @@ extension URL {
 
 extension URL {
     
-    /// The “OpenEmu” subdirectory of the application support directory for the current user.
+    /// The “OpenEmuCC” subdirectory of the application support directory for the current user.
     static var oeApplicationSupportDirectory: URL {
 #if swift(>=5.7)
         if #available(macOS 13.0, *) {
-            return URL.applicationSupportDirectory.appending(path: "OpenEmu", directoryHint: .isDirectory)
+            return URL.applicationSupportDirectory.appending(path: "OpenEmuCC", directoryHint: .isDirectory)
         } else {
             return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-                .appendingPathComponent("OpenEmu", isDirectory: true)
+                .appendingPathComponent("OpenEmuCC", isDirectory: true)
         }
 #else
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-                .appendingPathComponent("OpenEmu", isDirectory: true)
+                .appendingPathComponent("OpenEmuCC", isDirectory: true)
 #endif
     }
 }
