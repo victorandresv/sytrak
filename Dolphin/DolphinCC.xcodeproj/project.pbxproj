@@ -1,0 +1,239 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F1CA57000000000000000017 /* DolphinCCGameCore.mm in Sources */ = {isa = PBXBuildFile; fileRef = F1CA5700000000000000000D; };
+		F1CA57000000000000000014 /* OpenEmuBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA57000000000000000011; };
+		F1CA57000000000000000015 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA57000000000000000012; };
+		F1CA57000000000000000016 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA57000000000000000013; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F1CA5700000000000000000C /* DolphinCCGameCore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DolphinCCGameCore.h; sourceTree = "<group>"; };
+		F1CA5700000000000000000D /* DolphinCCGameCore.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DolphinCCGameCore.mm; sourceTree = "<group>"; };
+		F1CA5700000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1CA5700000000000000000F /* OEGCSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OEGCSystemResponderClient.h; path = ../OpenEmu/SystemPlugins/GameCube/OEGCSystemResponderClient.h; sourceTree = "<group>"; };
+		F1CA57000000000000000010 /* DolphinCC.oecoreplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DolphinCC.oecoreplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA57000000000000000011 /* OpenEmuBase.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OpenEmuBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA57000000000000000012 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
+		F1CA57000000000000000013 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F1CA57000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA57000000000000000014 /* OpenEmuBase.framework in Frameworks */,
+				F1CA57000000000000000015 /* OpenGL.framework in Frameworks */,
+				F1CA57000000000000000016 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F1CA57000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				F1CA57000000000000000003 /* DolphinCC */,
+				F1CA57000000000000000004 /* Frameworks */,
+				F1CA57000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1CA57000000000000000003 /* DolphinCC */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA5700000000000000000C /* DolphinCCGameCore.h */,
+				F1CA5700000000000000000D /* DolphinCCGameCore.mm */,
+				F1CA5700000000000000000F /* OEGCSystemResponderClient.h */,
+				F1CA5700000000000000000E /* Info.plist */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		F1CA57000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA57000000000000000011 /* OpenEmuBase.framework */,
+				F1CA57000000000000000012 /* OpenGL.framework */,
+				F1CA57000000000000000013 /* Cocoa.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F1CA57000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA57000000000000000010 /* DolphinCC.oecoreplugin */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F1CA57000000000000000006 /* DolphinCC */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1CA5700000000000000001B /* Build configuration list for PBXNativeTarget "DolphinCC" */;
+			buildPhases = (
+				F1CA57000000000000000007 /* Sources */,
+				F1CA57000000000000000008 /* Frameworks */,
+				F1CA57000000000000000009 /* Build and bundle Dolphin */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DolphinCC;
+			productName = DolphinCC;
+			productReference = F1CA57000000000000000010 /* DolphinCC.oecoreplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F1CA57000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = F1CA57000000000000000018 /* Build configuration list for PBXProject "DolphinCC" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = F1CA57000000000000000002;
+			productRefGroup = F1CA57000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1CA57000000000000000006 /* DolphinCC */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F1CA57000000000000000009 /* Build and bundle Dolphin */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Build and bundle Dolphin";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -e\nexport PATH=/opt/homebrew/bin:/usr/local/bin:$PATH\nD=\"$SRCROOT\"\nB=\"$D/build\"\n# Dolphin's own sources get a few small OpenEmu patches (kept in patches/); apply any that is missing.\nfor p in \"$D\"/patches/*.patch; do\n  git -C \"$D/dolphin\" apply --reverse --check \"$p\" 2>/dev/null || git -C \"$D/dolphin\" apply \"$p\"\ndone\nif [ ! -f \"$B/build.ninja\" ]; then\n  cmake -S \"$D/dolphin\" -B \"$B\" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DENABLE_QT=OFF -DENABLE_NOGUI=OFF -DENABLE_TESTS=OFF -DENABLE_CLI_TOOL=OFF -DENABLE_AUTOUPDATE=OFF -DUSE_DISCORD_PRESENCE=OFF -DENABLE_ANALYTICS=OFF -DENABLE_VULKAN=OFF -DENABLE_SDL=OFF -DENABLE_LTO=OFF -DENCODE_FRAMEDUMPS=OFF -DUSE_SYSTEM_LZO=OFF -DUSE_SYSTEM_LZ4=OFF -DUSE_SYSTEM_ZSTD=OFF -DUSE_SYSTEM_LIBUSB=OFF -DCMAKE_PROJECT_dolphin-emu_INCLUDE=\"$D/bridge/oe_dolphin.cmake\" > /dev/null\nfi\nninja -C \"$B\" dolphin_oe\nmkdir -p \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\ncp -f \"$B/libdolphin_oe.dylib\" \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/\"\nrsync -a --delete \"$D/dolphin/Data/Sys/\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Sys/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1CA57000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA57000000000000000017 /* DolphinCCGameCore.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F1CA57000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					GL_SILENCE_DEPRECATION,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/bridge";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+			name = Debug;
+		};
+		F1CA5700000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					GL_SILENCE_DEPRECATION,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/bridge";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F1CA5700000000000000001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Debug;
+		};
+		F1CA5700000000000000001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1CA57000000000000000018 /* Build configuration list for PBXProject "DolphinCC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA57000000000000000019 /* Debug */,
+				F1CA5700000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1CA5700000000000000001B /* Build configuration list for PBXNativeTarget "DolphinCC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA5700000000000000001C /* Debug */,
+				F1CA5700000000000000001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F1CA57000000000000000001 /* Project object */;
+}

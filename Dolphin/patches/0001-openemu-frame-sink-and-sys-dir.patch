@@ -1,0 +1,82 @@
+diff --git a/Source/Core/Common/FileUtil.cpp b/Source/Core/Common/FileUtil.cpp
+index 053614f..bcc4382 100644
+--- a/Source/Core/Common/FileUtil.cpp
++++ b/Source/Core/Common/FileUtil.cpp
+@@ -769,7 +769,11 @@ static std::string CreateSysDirectoryPath()
+   std::string sys_directory;
+ 
+ #if defined(__APPLE__)
+-  sys_directory = GetBundleDirectory() + DIR_SEP SYSDATA_DIR DIR_SEP;
++  // OpenEmu: the host process is not the Dolphin app, so its Sys folder comes from the environment.
++  if (const char* oe_sys = std::getenv("DOLPHIN_SYS_DIRECTORY"))
++    sys_directory = std::string(oe_sys) + DIR_SEP;
++  else
++    sys_directory = GetBundleDirectory() + DIR_SEP SYSDATA_DIR DIR_SEP;
+ #elif defined ANDROID
+   sys_directory = s_android_sys_directory + DIR_SEP;
+   ASSERT_MSG(COMMON, !s_android_sys_directory.empty(), "Sys directory has not been set");
+diff --git a/Source/Core/VideoCommon/FrameDumper.cpp b/Source/Core/VideoCommon/FrameDumper.cpp
+index 8bb9883..4ffba39 100644
+--- a/Source/Core/VideoCommon/FrameDumper.cpp
++++ b/Source/Core/VideoCommon/FrameDumper.cpp
+@@ -130,8 +130,18 @@ void FrameDumper::FlushFrameDump()
+   output->Flush();
+   if (output->Map())
+   {
+-    DumpFrameData(reinterpret_cast<u8*>(output->GetMappedPointer()), output->GetConfig().width,
+-                  output->GetConfig().height, static_cast<int>(output->GetMappedStride()));
++    if (s_frame_sink)
++    {
++      s_frame_sink(reinterpret_cast<u8*>(output->GetMappedPointer()), output->GetConfig().width,
++                   output->GetConfig().height, static_cast<int>(output->GetMappedStride()),
++                   s_frame_sink_user);
++      output->Unmap();
++    }
++    else
++    {
++      DumpFrameData(reinterpret_cast<u8*>(output->GetMappedPointer()), output->GetConfig().width,
++                    output->GetConfig().height, static_cast<int>(output->GetMappedStride()));
++    }
+   }
+   else
+   {
+@@ -347,6 +357,9 @@ void FrameDumper::SaveScreenshot(std::string filename)
+ 
+ bool FrameDumper::IsFrameDumping() const
+ {
++  if (s_frame_sink)
++    return true;
++
+   if (m_screenshot_request.IsSet())
+     return true;
+ 
+diff --git a/Source/Core/VideoCommon/FrameDumper.h b/Source/Core/VideoCommon/FrameDumper.h
+index abf3bac..2ca6f39 100644
+--- a/Source/Core/VideoCommon/FrameDumper.h
++++ b/Source/Core/VideoCommon/FrameDumper.h
+@@ -32,12 +32,25 @@ public:
+ 
+   void SaveScreenshot(std::string filename);
+ 
++  // OpenEmu: when a sink is set, every finished frame (RGBA8, top row first) is handed to it
++  // synchronously instead of being encoded. It is called on the video thread.
++  using FrameSink = void (*)(const u8* rgba, int width, int height, int stride, void* user);
++  // Static, because the FrameDumper itself is only created once the video backend starts.
++  static void SetFrameSink(FrameSink sink, void* user)
++  {
++    s_frame_sink = sink;
++    s_frame_sink_user = user;
++  }
++
+   bool IsFrameDumping() const;
+   int GetRequiredResolutionLeastCommonMultiple() const;
+ 
+   void DoState(PointerWrap& p);
+ 
+ private:
++  static inline FrameSink s_frame_sink = nullptr;
++  static inline void* s_frame_sink_user = nullptr;
++
+   // NOTE: The methods below are called on the framedumping thread.
+   void FrameDumpThreadFunc();
+   bool StartFrameDumpToFFMPEG(const FrameData&);

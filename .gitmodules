@@ -91,3 +91,8 @@
 [submodule "Flycast/flycast"]
 	path = Flycast/flycast
 	url = https://github.com/flyinghead/flycast
+[submodule "Dolphin/dolphin"]
+	path = Dolphin/dolphin
+	url = https://github.com/dolphin-emu/dolphin.git
+	ignore = dirty
+	shallow = true
