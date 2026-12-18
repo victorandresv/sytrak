@@ -27,6 +27,7 @@
 
 #import "CemuCCGameCore.h"
 #import <OpenEmuBase/OERingBuffer.h>
+#import <QuartzCore/QuartzCore.h>
 #include <dlfcn.h>
 #include "cemu_embed.h"
 
@@ -170,6 +171,10 @@ static void videoCallback(const void *pixels, int width, int height, int bytesPe
         cemu.shutdown();
         return NO;
     }
+    // Cemu has just created its Metal layers on this thread, which opened an implicit Core Animation transaction. Nothing on
+    // this thread ever commits it, and OpenEmu's own begin/commit pair (the layer that shows the game) is nested inside it, so
+    // the picture only reached the window when the thread died, a minute later or never: a black window. Commit it now.
+    [CATransaction flush];
     _loaded = YES;
     return YES;
 }
