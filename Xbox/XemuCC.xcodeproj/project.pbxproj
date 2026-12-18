@@ -1,0 +1,233 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B0C5E000000000000000017 /* XemuCCGameCore.m in Sources */ = {isa = PBXBuildFile; fileRef = 0B0C5E00000000000000000D; };
+		0B0C5E000000000000000014 /* OpenEmuBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B0C5E000000000000000011; };
+		0B0C5E000000000000000016 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B0C5E000000000000000013; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0B0C5E00000000000000000C /* XemuCCGameCore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XemuCCGameCore.h; sourceTree = "<group>"; };
+		0B0C5E00000000000000000D /* XemuCCGameCore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XemuCCGameCore.m; sourceTree = "<group>"; };
+		0B0C5E00000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0B0C5E00000000000000000F /* OEXboxSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OEXboxSystemResponderClient.h; path = "../OpenEmu/SystemPlugins/Xbox/OEXboxSystemResponderClient.h"; sourceTree = "<group>"; };
+		0B0C5E000000000000000010 /* XemuCC.oecoreplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XemuCC.oecoreplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B0C5E000000000000000011 /* OpenEmuBase.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OpenEmuBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B0C5E000000000000000013 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0B0C5E000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B0C5E000000000000000014 /* OpenEmuBase.framework in Frameworks */,
+				0B0C5E000000000000000016 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0B0C5E000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				0B0C5E000000000000000003 /* XemuCC */,
+				0B0C5E000000000000000004 /* Frameworks */,
+				0B0C5E000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0B0C5E000000000000000003 /* XemuCC */ = {
+			isa = PBXGroup;
+			children = (
+				0B0C5E00000000000000000C /* XemuCCGameCore.h */,
+				0B0C5E00000000000000000D /* XemuCCGameCore.m */,
+				0B0C5E00000000000000000F /* OEXboxSystemResponderClient.h */,
+				0B0C5E00000000000000000E /* Info.plist */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		0B0C5E000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0B0C5E000000000000000011 /* OpenEmuBase.framework */,
+				0B0C5E000000000000000013 /* Cocoa.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		0B0C5E000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0B0C5E000000000000000010 /* XemuCC.oecoreplugin */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0B0C5E000000000000000006 /* XemuCC */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0B0C5E00000000000000001B /* Build configuration list for PBXNativeTarget "XemuCC" */;
+			buildPhases = (
+				0B0C5E000000000000000009 /* Build and bundle xemu */,
+				0B0C5E000000000000000007 /* Sources */,
+				0B0C5E000000000000000008 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XemuCC;
+			productName = XemuCC;
+			productReference = 0B0C5E000000000000000010 /* XemuCC.oecoreplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0B0C5E000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = 0B0C5E000000000000000018 /* Build configuration list for PBXProject "XemuCC" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 0B0C5E000000000000000002;
+			productRefGroup = 0B0C5E000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0B0C5E000000000000000006 /* XemuCC */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0B0C5E000000000000000009 /* Build and bundle xemu */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Build and bundle xemu";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -e
+bash \"$SRCROOT/build_core.sh\"
+";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0B0C5E000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B0C5E000000000000000017 /* XemuCCGameCore.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0B0C5E000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/embed";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+			name = Debug;
+		};
+		0B0C5E00000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/embed";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		0B0C5E00000000000000001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_LDFLAGS = "-L$(SRCROOT)/build/engine -lxemu";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Debug;
+		};
+		0B0C5E00000000000000001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_LDFLAGS = "-L$(SRCROOT)/build/engine -lxemu";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0B0C5E000000000000000018 /* Build configuration list for PBXProject "XemuCC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B0C5E000000000000000019 /* Debug */,
+				0B0C5E00000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0B0C5E00000000000000001B /* Build configuration list for PBXNativeTarget "XemuCC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B0C5E00000000000000001C /* Debug */,
+				0B0C5E00000000000000001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0B0C5E000000000000000001 /* Project object */;
+}

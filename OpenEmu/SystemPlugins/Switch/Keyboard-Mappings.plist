@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OESwitchButtonA</key>
+	<integer>27</integer>
+	<key>OESwitchButtonB</key>
+	<integer>29</integer>
+	<key>OESwitchButtonDown</key>
+	<integer>81</integer>
+	<key>OESwitchButtonL</key>
+	<integer>20</integer>
+	<key>OESwitchButtonLeft</key>
+	<integer>80</integer>
+	<key>OESwitchButtonMinus</key>
+	<integer>229</integer>
+	<key>OESwitchButtonPlus</key>
+	<integer>40</integer>
+	<key>OESwitchButtonR</key>
+	<integer>26</integer>
+	<key>OESwitchButtonRight</key>
+	<integer>79</integer>
+	<key>OESwitchButtonStickL</key>
+	<integer>9</integer>
+	<key>OESwitchButtonStickR</key>
+	<integer>10</integer>
+	<key>OESwitchButtonUp</key>
+	<integer>82</integer>
+	<key>OESwitchButtonX</key>
+	<integer>22</integer>
+	<key>OESwitchButtonY</key>
+	<integer>4</integer>
+	<key>OESwitchButtonZL</key>
+	<integer>8</integer>
+	<key>OESwitchButtonZR</key>
+	<integer>21</integer>
+	<key>OESwitchLeftAnalogDown</key>
+	<integer>14</integer>
+	<key>OESwitchLeftAnalogLeft</key>
+	<integer>13</integer>
+	<key>OESwitchLeftAnalogRight</key>
+	<integer>15</integer>
+	<key>OESwitchLeftAnalogUp</key>
+	<integer>12</integer>
+</dict>
+</plist>

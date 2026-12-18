@@ -103,3 +103,6 @@
 	url = https://github.com/cemu-project/Cemu.git
 	ignore = dirty
 	shallow = true
+[submodule "Switch/ryubing"]
+	path = Switch/ryubing
+	url = https://git.ryujinx.app/projects/Ryubing.git

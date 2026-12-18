@@ -19,6 +19,8 @@
 				011FD36C25267956006D7C05 /* PBXTargetDependency */,
 				DF28EB76A68BBF4DC37E509E /* PBXTargetDependency */,
 				A2AD50A6294F8D19BEF5132B /* PBXTargetDependency */,
+				1FABF5D260B5EAEA266249AF /* PBXTargetDependency */,
+				AB83538379416316600EC107 /* PBXTargetDependency */,
 				011FD37025267986006D7C05 /* PBXTargetDependency */,
 				011FD3722526798B006D7C05 /* PBXTargetDependency */,
 				011FD3742526799C006D7C05 /* PBXTargetDependency */,
@@ -79,6 +81,8 @@
 				011FD36C25267956006D7C05 /* PBXTargetDependency */,
 				DF28EB76A68BBF4DC37E509E /* PBXTargetDependency */,
 				A2AD50A6294F8D19BEF5132B /* PBXTargetDependency */,
+				1FABF5D260B5EAEA266249AF /* PBXTargetDependency */,
+				AB83538379416316600EC107 /* PBXTargetDependency */,
 				87BD9E231C2A6652006722DF /* PBXTargetDependency */,
 				87BD9E211C2A663B006722DF /* PBXTargetDependency */,
 				87BD9E1F1C2A662D006722DF /* PBXTargetDependency */,
@@ -144,6 +148,8 @@
 		016F9D2624DC88F6001DD1D2 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
 		81C478BBDA2CE23D6BA0E856 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
 		EA1433A08B27A9DA295AB3DE /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
+		5D7C65DCF0347885CA1E9CA1 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
+		96189C43131B3254E664FBDC /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
 		01E2A2F323E60F7E00194150 /* PrefCoresController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E2A2F223E60F7D00194150 /* PrefCoresController.swift */; };
 		0519A89F25AA4CD800D71C21 /* ShaderControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0519A89E25AA4CD800D71C21 /* ShaderControl.swift */; };
 		051DDCB523E5D74400325147 /* AvailableLibrariesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051DDCB423E5D74400325147 /* AvailableLibrariesViewController.swift */; };
@@ -263,6 +269,8 @@
 		55BE91C32542ADA200E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE91C22542ADA200E3841E /* Images.xcassets */; };
 		D466F9998FB5C49975B576A5 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48DF01680822FEE3A5D08B87 /* Images.xcassets */; };
 		59D38A8A490187C8AE0D069E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A84188AC9157DA400B66B7C9 /* Images.xcassets */; };
+		15709BEF9E087CE7E2E5BB25 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3AA0BA53DE088DD449D6E820 /* Images.xcassets */; };
+		AF33529B214C8B6082985978 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E17EF387AE6A98060917F076 /* Images.xcassets */; };
 		55BE92352542ADD200E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE92342542ADD200E3841E /* Images.xcassets */; };
 		55BE92DF2542AE1000E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE92DE2542AE1000E3841E /* Images.xcassets */; };
 		55BE93892542AE3900E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE93882542AE3900E3841E /* Images.xcassets */; };
@@ -370,6 +378,7 @@
 		F1CA58000000000000000101 /* PlayStation 2.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 3DB744BA1BD8BA9E00C23E74 /* PlayStation 2.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		9A1F5F395D359C8B490402C3 /* Wii.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = CAF7DF9F33D3BCF1E5D3ADBE /* Wii.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6BD54A69998613EA3C44E8E9 /* WiiU.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = E8B38E8D66DDCB42D6A12274 /* WiiU.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AA1EE267708C246EF2917461 /* Switch.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 07C846F395D9302EB003A5E4 /* Switch.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		873A36421FE233E00004D81D /* Saturn.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 94A224D31707556D00098DA0 /* Saturn.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8745D75F1BF9A72B005E8699 /* OE5200SystemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8745D75E1BF9A72B005E8699 /* OE5200SystemController.swift */; };
 		8763A38F1D5694E90089C30B /* OEArcadeSystemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8763A38E1D5694E90089C30B /* OEArcadeSystemController.swift */; };
@@ -394,21 +403,32 @@
 		87DF051E1BCE302F0060E2C2 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 87DF050A1BCE302E0060E2C2 /* Controller-Mappings.plist */; };
 		15B9EE5708FA72C2FC9EA505 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7C042FBC8FF0DA5894A516FE /* Controller-Mappings.plist */; };
 		110F6D4BB47D55F0056EAC19 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 19E11F6E1190BC6977BE7FE7 /* Controller-Mappings.plist */; };
+		7A5B1F23DDA7438DE6FDC6D0 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = B9B79115E33EC156C0A10296 /* Controller-Mappings.plist */; };
+		F6AA06FAB43975F6C80C0645 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 898D90E973E064B50FF640EE /* Controller-Mappings.plist */; };
 		87DF051F1BCE302F0060E2C2 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 87DF050B1BCE302E0060E2C2 /* Controller-Preferences.plist */; };
 		E230888DEECAB121231C2DE2 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 08EB51A0FF47EB0F6C9E61E8 /* Controller-Preferences.plist */; };
 		075564F58402AC4A2CA98E7B /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 72B0C02972C1A5238348CE07 /* Controller-Preferences.plist */; };
+		2A498ADED77AE4DA20DF9BF6 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 43B6AAEFCC72438DF7008D70 /* Controller-Preferences.plist */; };
+		0C8C74DCCA798262B9CC6DF8 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = C3417B3A48FEC48A2A558FD9 /* Controller-Preferences.plist */; };
 		87DF05271BCE302F0060E2C2 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 87DF05131BCE302F0060E2C2 /* Keyboard-Mappings.plist */; };
 		2780C56B79AEA2C887F4E28C /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = E320BF22EC36AD6FFB811F6D /* Keyboard-Mappings.plist */; };
 		289636C67A0E4E9A84F45245 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 54EE856E1004826CB97C81AB /* Keyboard-Mappings.plist */; };
+		E13DD01CA374DD67BC51B352 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = E0830FF52DD64414C6A5B87F /* Keyboard-Mappings.plist */; };
+		33D029D42B65BC8E24B48E75 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7E9FD08C8AD99D2C29505C53 /* Keyboard-Mappings.plist */; };
 		87DF05281BCE302F0060E2C2 /* OEDCSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = 87DF05151BCE302F0060E2C2 /* OEDCSystemController.m */; };
 		B15E700588B310FEC3109D46 /* OEWiiSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = 18055B9705CAA31013B5A09F /* OEWiiSystemController.m */; };
 		448A314A2AE71850059E0F48 /* OEWiiUSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = F8555BB3F57421CBA229B071 /* OEWiiUSystemController.m */; };
+		3C8F6C1EBBF29AD49C02AE16 /* OESwitchSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = 55F4C82CF43C81B814325AC1 /* OESwitchSystemController.m */; };
+		6361185CD045914A0A4BFD2B /* OEXboxSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = B19BA445063447675D09D11E /* OEXboxSystemController.m */; };
 		87DF05291BCE302F0060E2C2 /* OEDCSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 87DF05171BCE302F0060E2C2 /* OEDCSystemResponder.m */; };
 		B2F45F95FBB2575CD2FAF6F0 /* OEWiiSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 76EC9F2DAED274C548AD32F6 /* OEWiiSystemResponder.m */; };
 		CF2E05AA0BC598B9DACF4011 /* OEWiiUSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = B65925BC71C9133DE339A7EB /* OEWiiUSystemResponder.m */; };
+		169913583CDE488032510308 /* OESwitchSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8ED12DF5E7DCAE8A4E468EBB /* OESwitchSystemResponder.m */; };
+		547F0AE02E5F3FC0259985AE /* OEXboxSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 419646C12FAF67A67D90B82A /* OEXboxSystemResponder.m */; };
 		87DF05411BCE3CEA0060E2C2 /* Dreamcast.oesystemplugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */; };
 		81B5890BF70472FE57E6EEC7 /* Wii.oesystemplugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = CAF7DF9F33D3BCF1E5D3ADBE /* Wii.oesystemplugin */; };
 		AF7CF3EFCBEAD143948BE1EF /* WiiU.oesystemplugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = E8B38E8D66DDCB42D6A12274 /* WiiU.oesystemplugin */; };
+		D005954B635FC528E33B6235 /* Switch.oesystemplugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 07C846F395D9302EB003A5E4 /* Switch.oesystemplugin */; };
 		87F077B423B68D02001FFC9B /* GameCube.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 94CEB26D17A84809005A2107 /* GameCube.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		87FB253B1BBC572E00E739CE /* Controller-Preferences-JAP.plist in Resources */ = {isa = PBXBuildFile; fileRef = 87FB25391BBC572E00E739CE /* Controller-Preferences-JAP.plist */; };
 		87FB253C1BBC572E00E739CE /* Controller-Preferences-NA.plist in Resources */ = {isa = PBXBuildFile; fileRef = 87FB253A1BBC572E00E739CE /* Controller-Preferences-NA.plist */; };
@@ -782,6 +802,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 8FEE3131E4A531B4F6EC08E4;
 			remoteInfo = WiiU;
+		};
+		00772FF5732AD33FA4B26EC3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FC98B8A5C3803F6C3DD0B41D;
+			remoteInfo = Switch;
+		};
+		6D56BE0546530177676D2FB5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29DE9623453CD2C1933E43F7;
+			remoteInfo = Xbox;
 		};
 		011FD36D25267973006D7C05 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -1255,6 +1289,7 @@
 				F1CA570000000000000000D1 /* Dreamcast.oesystemplugin in Copy System Plugins to App Plugins */,
 				9A1F5F395D359C8B490402C3 /* Wii.oesystemplugin in Copy System Plugins to App Plugins */,
 				6BD54A69998613EA3C44E8E9 /* WiiU.oesystemplugin in Copy System Plugins to App Plugins */,
+				AA1EE267708C246EF2917461 /* Switch.oesystemplugin in Copy System Plugins to App Plugins */,
 				F1CA58000000000000000101 /* PlayStation 2.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E331C2A679B006722DF /* WonderSwan.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E321C2A6788006722DF /* Vectrex.oesystemplugin in Copy System Plugins to App Plugins */,
@@ -1301,6 +1336,7 @@
 				87DF05411BCE3CEA0060E2C2 /* Dreamcast.oesystemplugin in CopyFiles */,
 				81B5890BF70472FE57E6EEC7 /* Wii.oesystemplugin in CopyFiles */,
 				AF7CF3EFCBEAD143948BE1EF /* WiiU.oesystemplugin in CopyFiles */,
+				D005954B635FC528E33B6235 /* Switch.oesystemplugin in CopyFiles */,
 				081A462F1B9574CE00565444 /* Pokemon mini.oesystemplugin in CopyFiles */,
 				837964FA1A614C6A00A8DE5C /* Supervision.oesystemplugin in CopyFiles */,
 				94A5321918DF8A3700AE11B3 /* Jaguar.oesystemplugin in CopyFiles */,
@@ -1486,6 +1522,8 @@
 		55BE91C22542ADA200E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		48DF01680822FEE3A5D08B87 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		A84188AC9157DA400B66B7C9 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		3AA0BA53DE088DD449D6E820 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		E17EF387AE6A98060917F076 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		55BE92342542ADD200E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		55BE92DE2542AE1000E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		55BE93882542AE3900E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
@@ -1663,33 +1701,53 @@
 		87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Dreamcast.oesystemplugin; sourceTree = BUILT_PRODUCTS_DIR; };
 		CAF7DF9F33D3BCF1E5D3ADBE /* Wii.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Wii.oesystemplugin; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8B38E8D66DDCB42D6A12274 /* WiiU.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WiiU.oesystemplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		07C846F395D9302EB003A5E4 /* Switch.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Switch.oesystemplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		15B8ADFDEFB3A668B25C47D0 /* Xbox.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Xbox.oesystemplugin; sourceTree = BUILT_PRODUCTS_DIR; };
 		87DF05041BCE2DA30060E2C2 /* Dreamcast-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Dreamcast-Info.plist"; sourceTree = "<group>"; };
 		C497B4505C27900E2F79180B /* Wii-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Wii-Info.plist"; sourceTree = "<group>"; };
 		077DF4D7B8B485FA3ACA9515 /* WiiU-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "WiiU-Info.plist"; sourceTree = "<group>"; };
+		B4CC9ABDC6BF115523627701 /* Switch-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Switch-Info.plist"; sourceTree = "<group>"; };
+		EB39B54B426990FB548DACD6 /* Xbox-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Xbox-Info.plist"; sourceTree = "<group>"; };
 		87DF050A1BCE302E0060E2C2 /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
 		7C042FBC8FF0DA5894A516FE /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
 		19E11F6E1190BC6977BE7FE7 /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
+		B9B79115E33EC156C0A10296 /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
+		898D90E973E064B50FF640EE /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
 		87DF050B1BCE302E0060E2C2 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
 		08EB51A0FF47EB0F6C9E61E8 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
 		72B0C02972C1A5238348CE07 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
+		43B6AAEFCC72438DF7008D70 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
+		C3417B3A48FEC48A2A558FD9 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
 		87DF05131BCE302F0060E2C2 /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
 		E320BF22EC36AD6FFB811F6D /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
 		54EE856E1004826CB97C81AB /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
+		E0830FF52DD64414C6A5B87F /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
+		7E9FD08C8AD99D2C29505C53 /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
 		87DF05141BCE302F0060E2C2 /* OEDCSystemController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEDCSystemController.h; sourceTree = "<group>"; };
 		2CACC4CFA5BD1AB9187E4296 /* OEWiiSystemController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEWiiSystemController.h; sourceTree = "<group>"; };
 		6288C506E12B812C9658EC4A /* OEWiiUSystemController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEWiiUSystemController.h; sourceTree = "<group>"; };
+		C9618877F1DFE503762A7F9E /* OESwitchSystemController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESwitchSystemController.h; sourceTree = "<group>"; };
+		5A766097CDA82B5C71BE9342 /* OEXboxSystemController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEXboxSystemController.h; sourceTree = "<group>"; };
 		87DF05151BCE302F0060E2C2 /* OEDCSystemController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEDCSystemController.m; sourceTree = "<group>"; };
 		18055B9705CAA31013B5A09F /* OEWiiSystemController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEWiiSystemController.m; sourceTree = "<group>"; };
 		F8555BB3F57421CBA229B071 /* OEWiiUSystemController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEWiiUSystemController.m; sourceTree = "<group>"; };
+		55F4C82CF43C81B814325AC1 /* OESwitchSystemController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OESwitchSystemController.m; sourceTree = "<group>"; };
+		B19BA445063447675D09D11E /* OEXboxSystemController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEXboxSystemController.m; sourceTree = "<group>"; };
 		87DF05161BCE302F0060E2C2 /* OEDCSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEDCSystemResponder.h; sourceTree = "<group>"; };
 		686846A793F40827D49FEB5E /* OEWiiSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEWiiSystemResponder.h; sourceTree = "<group>"; };
 		CE3BA42317817E87BE94B1A0 /* OEWiiUSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEWiiUSystemResponder.h; sourceTree = "<group>"; };
+		3D9F6741D3E94DF9C8B1150E /* OESwitchSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESwitchSystemResponder.h; sourceTree = "<group>"; };
+		8A01EF1847A797DDBC5C1B67 /* OEXboxSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEXboxSystemResponder.h; sourceTree = "<group>"; };
 		87DF05171BCE302F0060E2C2 /* OEDCSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEDCSystemResponder.m; sourceTree = "<group>"; };
 		76EC9F2DAED274C548AD32F6 /* OEWiiSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEWiiSystemResponder.m; sourceTree = "<group>"; };
 		B65925BC71C9133DE339A7EB /* OEWiiUSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEWiiUSystemResponder.m; sourceTree = "<group>"; };
+		8ED12DF5E7DCAE8A4E468EBB /* OESwitchSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OESwitchSystemResponder.m; sourceTree = "<group>"; };
+		419646C12FAF67A67D90B82A /* OEXboxSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEXboxSystemResponder.m; sourceTree = "<group>"; };
 		87DF05181BCE302F0060E2C2 /* OEDCSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEDCSystemResponderClient.h; sourceTree = "<group>"; };
 		8B823C7FF91A0FA6D077B8E9 /* OEWiiSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEWiiSystemResponderClient.h; sourceTree = "<group>"; };
 		68F569486B41DA47FF70DBAA /* OEWiiUSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEWiiUSystemResponderClient.h; sourceTree = "<group>"; };
+		23350E2B70CCB04F2AE0F192 /* OESwitchSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESwitchSystemResponderClient.h; sourceTree = "<group>"; };
+		BA7BD757744037B34FF48311 /* OEXboxSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEXboxSystemResponderClient.h; sourceTree = "<group>"; };
 		87FB25391BBC572E00E739CE /* Controller-Preferences-JAP.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences-JAP.plist"; sourceTree = "<group>"; };
 		87FB253A1BBC572E00E739CE /* Controller-Preferences-NA.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences-NA.plist"; sourceTree = "<group>"; };
 		87FBC06D1BFC70FE00AECF5A /* Commodore 64.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Commodore 64.oesystemplugin"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2268,6 +2326,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				EA1433A08B27A9DA295AB3DE /* OpenEmuSystem.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D599C89FFAD3F69FA0EED61 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D7C65DCF0347885CA1E9CA1 /* OpenEmuSystem.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7743127F809B47D7E94D61D0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96189C43131B3254E664FBDC /* OpenEmuSystem.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2852,6 +2926,8 @@
 				87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */,
 				CAF7DF9F33D3BCF1E5D3ADBE /* Wii.oesystemplugin */,
 				E8B38E8D66DDCB42D6A12274 /* WiiU.oesystemplugin */,
+				07C846F395D9302EB003A5E4 /* Switch.oesystemplugin */,
+				15B8ADFDEFB3A668B25C47D0 /* Xbox.oesystemplugin */,
 				3DB744BA1BD8BA9E00C23E74 /* PlayStation 2.oesystemplugin */,
 				87FBC06D1BFC70FE00AECF5A /* Commodore 64.oesystemplugin */,
 				87FBC08E1C0790B400AECF5A /* Atari 8bit.oesystemplugin */,
@@ -3510,6 +3586,32 @@
 			path = WiiU;
 			sourceTree = "<group>";
 		};
+		B273F14B91093A56A1370916 /* Switch */ = {
+			isa = PBXGroup;
+			children = (
+				C9618877F1DFE503762A7F9E /* OESwitchSystemController.h */,
+				55F4C82CF43C81B814325AC1 /* OESwitchSystemController.m */,
+				3D9F6741D3E94DF9C8B1150E /* OESwitchSystemResponder.h */,
+				8ED12DF5E7DCAE8A4E468EBB /* OESwitchSystemResponder.m */,
+				23350E2B70CCB04F2AE0F192 /* OESwitchSystemResponderClient.h */,
+				5EC47065BCB180DAECC9C40D /* Supporting Files */,
+			);
+			path = Switch;
+			sourceTree = "<group>";
+		};
+		0933B454B91097EA819064B1 /* Xbox */ = {
+			isa = PBXGroup;
+			children = (
+				5A766097CDA82B5C71BE9342 /* OEXboxSystemController.h */,
+				B19BA445063447675D09D11E /* OEXboxSystemController.m */,
+				8A01EF1847A797DDBC5C1B67 /* OEXboxSystemResponder.h */,
+				419646C12FAF67A67D90B82A /* OEXboxSystemResponder.m */,
+				BA7BD757744037B34FF48311 /* OEXboxSystemResponderClient.h */,
+				7BE6029D5FC298F8903E07FB /* Supporting Files */,
+			);
+			path = Xbox;
+			sourceTree = "<group>";
+		};
 		87DF04C81BCE270E0060E2C2 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
@@ -3542,6 +3644,30 @@
 				54EE856E1004826CB97C81AB /* Keyboard-Mappings.plist */,
 				19E11F6E1190BC6977BE7FE7 /* Controller-Mappings.plist */,
 				72B0C02972C1A5238348CE07 /* Controller-Preferences.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		5EC47065BCB180DAECC9C40D /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				3AA0BA53DE088DD449D6E820 /* Images.xcassets */,
+				B4CC9ABDC6BF115523627701 /* Switch-Info.plist */,
+				E0830FF52DD64414C6A5B87F /* Keyboard-Mappings.plist */,
+				B9B79115E33EC156C0A10296 /* Controller-Mappings.plist */,
+				43B6AAEFCC72438DF7008D70 /* Controller-Preferences.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		7BE6029D5FC298F8903E07FB /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				E17EF387AE6A98060917F076 /* Images.xcassets */,
+				EB39B54B426990FB548DACD6 /* Xbox-Info.plist */,
+				7E9FD08C8AD99D2C29505C53 /* Keyboard-Mappings.plist */,
+				898D90E973E064B50FF640EE /* Controller-Mappings.plist */,
+				C3417B3A48FEC48A2A558FD9 /* Controller-Preferences.plist */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -4381,6 +4507,8 @@
 				87DF04C71BCE26FB0060E2C2 /* Dreamcast */,
 				6BE1FE2D385245FB10538186 /* Wii */,
 				862B767C78E9DCAFBC88D2E9 /* WiiU */,
+				B273F14B91093A56A1370916 /* Switch */,
+				0933B454B91097EA819064B1 /* Xbox */,
 				C6B947B11364ECA700A425F0 /* GameBoy */,
 				C646574A13771F12002A4F70 /* GameBoy Advance */,
 				94CEB26F17A84809005A2107 /* GameCube */,
@@ -4816,6 +4944,40 @@
 			name = WiiU;
 			productName = WiiU;
 			productReference = E8B38E8D66DDCB42D6A12274 /* WiiU.oesystemplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+		FC98B8A5C3803F6C3DD0B41D /* Switch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 02ECC9239C22A09DF7E434CE /* Build configuration list for PBXNativeTarget "Switch" */;
+			buildPhases = (
+				96424669310824D57CEB2C31 /* Sources */,
+				7D599C89FFAD3F69FA0EED61 /* Frameworks */,
+				CEB9CC7790AA07769F8048EC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Switch;
+			productName = Switch;
+			productReference = 07C846F395D9302EB003A5E4 /* Switch.oesystemplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+		29DE9623453CD2C1933E43F7 /* Xbox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E63B8CD8B5ECD58780E58C1 /* Build configuration list for PBXNativeTarget "Xbox" */;
+			buildPhases = (
+				FC4BAC57B318BDF64748ACB9 /* Sources */,
+				7743127F809B47D7E94D61D0 /* Frameworks */,
+				6FD227FBC7C90895DDCB1FF7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Xbox;
+			productName = Xbox;
+			productReference = 15B8ADFDEFB3A668B25C47D0 /* Xbox.oesystemplugin */;
 			productType = "com.apple.product-type.bundle";
 		};
 		87FBC06C1BFC70FE00AECF5A /* Commodore 64 */ = {
@@ -5584,6 +5746,8 @@
 				87DF04FD1BCE2D100060E2C2 /* Dreamcast */,
 				9470362C4D46DE19E76D9AA0 /* Wii */,
 				8FEE3131E4A531B4F6EC08E4 /* WiiU */,
+				FC98B8A5C3803F6C3DD0B41D /* Switch */,
+				29DE9623453CD2C1933E43F7 /* Xbox */,
 				C6B947AE1364ECA600A425F0 /* GameBoy */,
 				C646574713771F12002A4F70 /* GameBoy Advance */,
 				94CEB26C17A84809005A2107 /* GameCube */,
@@ -5770,6 +5934,28 @@
 				075564F58402AC4A2CA98E7B /* Controller-Preferences.plist in Resources */,
 				110F6D4BB47D55F0056EAC19 /* Controller-Mappings.plist in Resources */,
 				289636C67A0E4E9A84F45245 /* Keyboard-Mappings.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEB9CC7790AA07769F8048EC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15709BEF9E087CE7E2E5BB25 /* Images.xcassets in Resources */,
+				2A498ADED77AE4DA20DF9BF6 /* Controller-Preferences.plist in Resources */,
+				7A5B1F23DDA7438DE6FDC6D0 /* Controller-Mappings.plist in Resources */,
+				E13DD01CA374DD67BC51B352 /* Keyboard-Mappings.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6FD227FBC7C90895DDCB1FF7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF33529B214C8B6082985978 /* Images.xcassets in Resources */,
+				0C8C74DCCA798262B9CC6DF8 /* Controller-Preferences.plist in Resources */,
+				F6AA06FAB43975F6C80C0645 /* Controller-Mappings.plist in Resources */,
+				33D029D42B65BC8E24B48E75 /* Keyboard-Mappings.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6509,6 +6695,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		96424669310824D57CEB2C31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				169913583CDE488032510308 /* OESwitchSystemResponder.m in Sources */,
+				3C8F6C1EBBF29AD49C02AE16 /* OESwitchSystemController.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC4BAC57B318BDF64748ACB9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				547F0AE02E5F3FC0259985AE /* OEXboxSystemResponder.m in Sources */,
+				6361185CD045914A0A4BFD2B /* OEXboxSystemController.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		87FBC0691BFC70FE00AECF5A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -7030,6 +7234,16 @@
 			isa = PBXTargetDependency;
 			target = 8FEE3131E4A531B4F6EC08E4 /* WiiU */;
 			targetProxy = D15DCFF5237B3912FF467DBF /* PBXContainerItemProxy */;
+		};
+		1FABF5D260B5EAEA266249AF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FC98B8A5C3803F6C3DD0B41D /* Switch */;
+			targetProxy = 00772FF5732AD33FA4B26EC3 /* PBXContainerItemProxy */;
+		};
+		AB83538379416316600EC107 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29DE9623453CD2C1933E43F7 /* Xbox */;
+			targetProxy = 6D56BE0546530177676D2FB5 /* PBXContainerItemProxy */;
 		};
 		011FD36E25267973006D7C05 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -8042,6 +8256,26 @@
 			};
 			name = Debug;
 		};
+		AECD673DB66E4B559DAA9FC6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Switch/Switch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Debug;
+		};
+		BCEAA4F6D4166869B279438D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Xbox/Xbox-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Debug;
+		};
 		87DF05031BCE2D100060E2C2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -8066,6 +8300,26 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				INFOPLIST_FILE = "SystemPlugins/WiiU/WiiU-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Release;
+		};
+		7E4A3A7427798AF6CA26CBE1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Switch/Switch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Release;
+		};
+		DCC74333147A2E71B09CCB19 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Xbox/Xbox-Info.plist";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = oesystemplugin;
@@ -9271,6 +9525,24 @@
 			buildConfigurations = (
 				A8462BB4D6C920903C7D686C /* Debug */,
 				F11CEB39089CC7C41624FAD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		02ECC9239C22A09DF7E434CE /* Build configuration list for PBXNativeTarget "Switch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AECD673DB66E4B559DAA9FC6 /* Debug */,
+				7E4A3A7427798AF6CA26CBE1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8E63B8CD8B5ECD58780E58C1 /* Build configuration list for PBXNativeTarget "Xbox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BCEAA4F6D4166869B279438D /* Debug */,
+				DCC74333147A2E71B09CCB19 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

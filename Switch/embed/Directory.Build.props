@@ -1,0 +1,4 @@
+<Project>
+  <!-- Same settings as Ryubing's own projects. -->
+  <Import Project="$(MSBuildThisFileDirectory)../ryubing/Directory.Build.props" />
+</Project>

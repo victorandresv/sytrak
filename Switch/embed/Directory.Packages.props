@@ -1,0 +1,4 @@
+<Project>
+  <!-- Package versions are Ryubing's, so the embed library gets exactly the versions Ryubing ships with. -->
+  <Import Project="$(MSBuildThisFileDirectory)../ryubing/Directory.Packages.props" />
+</Project>

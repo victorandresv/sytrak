@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEControllerImageKey</key>
+	<string>controller_xbox</string>
+	<key>OEControllerImageMaskKey</key>
+	<string>controller_xbox_mask</string>
+	<key>OEControllerKeyPositionKey</key>
+	<dict>
+		<key>OEXboxButtonUp</key>
+		<string>{185, 228}</string>
+		<key>OEXboxButtonDown</key>
+		<string>{185, 172}</string>
+		<key>OEXboxButtonLeft</key>
+		<string>{157, 200}</string>
+		<key>OEXboxButtonRight</key>
+		<string>{213, 200}</string>
+		<key>OEXboxLeftAnalogUp</key>
+		<string>{135, 312}</string>
+		<key>OEXboxLeftAnalogDown</key>
+		<string>{135, 258}</string>
+		<key>OEXboxLeftAnalogLeft</key>
+		<string>{108, 285}</string>
+		<key>OEXboxLeftAnalogRight</key>
+		<string>{162, 285}</string>
+		<key>OEXboxRightAnalogUp</key>
+		<string>{315, 227}</string>
+		<key>OEXboxRightAnalogDown</key>
+		<string>{315, 173}</string>
+		<key>OEXboxRightAnalogLeft</key>
+		<string>{288, 200}</string>
+		<key>OEXboxRightAnalogRight</key>
+		<string>{342, 200}</string>
+		<key>OEXboxButtonX</key>
+		<string>{332, 285}</string>
+		<key>OEXboxButtonA</key>
+		<string>{365, 252}</string>
+		<key>OEXboxButtonB</key>
+		<string>{398, 285}</string>
+		<key>OEXboxButtonY</key>
+		<string>{365, 318}</string>
+		<key>OEXboxButtonWhite</key>
+		<string>{135, 370}</string>
+		<key>OEXboxLeftTrigger</key>
+		<string>{135, 400}</string>
+		<key>OEXboxButtonBlack</key>
+		<string>{365, 370}</string>
+		<key>OEXboxRightTrigger</key>
+		<string>{365, 400}</string>
+		<key>OEXboxButtonStickL</key>
+		<string>{135, 285}</string>
+		<key>OEXboxButtonStickR</key>
+		<string>{315, 200}</string>
+		<key>OEXboxButtonStart</key>
+		<string>{280, 318}</string>
+		<key>OEXboxButtonBack</key>
+		<string>{220, 318}</string>
+	</dict>
+</dict>
+</plist>

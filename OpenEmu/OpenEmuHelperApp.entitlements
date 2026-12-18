@@ -4,6 +4,9 @@
 <dict>
 	<!-- The helper runs the emulation cores. Those that recompile code at run time (PlayStation 2, Wii and Wii U, Dreamcast)
 	     need these under the hardened runtime that notarized builds use; they do nothing without it. -->
+	<!-- Nintendo Switch (Ryubing) runs guest code with Hypervisor.framework -->
+	<key>com.apple.security.hypervisor</key>
+	<true/>
 	<key>com.apple.security.cs.allow-jit</key>
 	<true/>
 	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>

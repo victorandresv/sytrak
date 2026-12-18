@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Ryujinx.Embed</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <Nullable>disable</Nullable>
+    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ryubing\src\Ryujinx.HLE\Ryujinx.HLE.csproj" />
+    <ProjectReference Include="..\..\ryubing\src\Ryujinx.Audio\Ryujinx.Audio.csproj" />
+    <ProjectReference Include="..\..\ryubing\src\Ryujinx.Common\Ryujinx.Common.csproj" />
+    <ProjectReference Include="..\..\ryubing\src\Ryujinx.Graphics.Vulkan\Ryujinx.Graphics.Vulkan.csproj" />
+    <PackageReference Include="Silk.NET.Vulkan" />
+    <PackageReference Include="Silk.NET.Vulkan.Extensions.EXT" />
+    <!-- FFmpeg for the video decoder, the same build stock Ryubing ships: without it games with movies fail. -->
+    <PackageReference Include="Ryujinx.Graphics.Nvdec.Dependencies.AllArch" />
+  </ItemGroup>
+</Project>
