@@ -55,10 +55,30 @@ index ddc9417..dc67eb5 100644
  
  MetalLayerHandle::~MetalLayerHandle()
 diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
-index a34ae2c..67fb22c 100644
+index a34ae2c..84d5696 100644
 --- a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
-@@ -2320,13 +2320,42 @@ void MetalRenderer::CopyBufferToBuffer(MTL::Buffer* src, uint32 srcOffset, MTL::
+@@ -369,6 +369,8 @@ void MetalRenderer::DrawEmptyFrame(bool mainWindow)
+ 	SwapBuffers(mainWindow, !mainWindow);
+ }
+ 
++extern std::atomic_bool g_metalPaused; // OpenEmuCC, defined below
++
+ void MetalRenderer::SwapBuffers(bool swapTV, bool swapDRC)
+ {
+     if (swapTV)
+@@ -379,6 +381,10 @@ void MetalRenderer::SwapBuffers(bool swapTV, bool swapDRC)
+     // Reset the command buffers (they are released by TemporaryBufferAllocator)
+     CommitCommandBuffer();
+ 
++    // OpenEmuCC: pause here, after the frame is presented, so a pause never leaves the window without a picture
++    while (g_metalPaused)
++        std::this_thread::sleep_for(std::chrono::milliseconds(2));
++
+     // Debug
+     m_performanceMonitor.ResetPerFrameData();
+ 
+@@ -2320,13 +2326,39 @@ void MetalRenderer::CopyBufferToBuffer(MTL::Buffer* src, uint32 srcOffset, MTL::
      //}
  }
  
@@ -68,9 +88,6 @@ index a34ae2c..67fb22c 100644
 +
  void MetalRenderer::SwapBuffer(bool mainWindow)
  {
-+    while (g_metalPaused)
-+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
-+
      if (!AcquireDrawable(mainWindow))
          return;
  
