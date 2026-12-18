@@ -54,6 +54,37 @@ index ddc9417..dc67eb5 100644
  }
  
  MetalLayerHandle::~MetalLayerHandle()
+diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.h b/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.h
+index 014d2d4..f32acf6 100644
+--- a/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.h
++++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalLayerHandle.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <utility>
+ #include <QuartzCore/QuartzCore.hpp>
+ 
+ #include "Cafe/HW/Latte/Renderer/Metal/MetalCommon.h"
+@@ -11,6 +12,19 @@ public:
+     MetalLayerHandle() = default;
+     MetalLayerHandle(MTL::Device* device, const Vector2i& size, bool mainWindow);
+ 
++    // OpenEmuCC: the handle owns its layer. The implicit copy made `layer = MetalLayerHandle(...)` copy the pointer and then the
++    // temporary's destructor released it, so only the creating thread's autorelease pool / CATransaction still held the layer;
++    // once those were drained it was freed while Latte kept calling nextDrawable() on it (random black window, SIGABRT).
++    MetalLayerHandle(MetalLayerHandle&& other) noexcept { *this = std::move(other); }
++    MetalLayerHandle& operator=(MetalLayerHandle&& other) noexcept
++    {
++        std::swap(m_layer, other.m_layer);
++        std::swap(m_layerScaleX, other.m_layerScaleX);
++        std::swap(m_layerScaleY, other.m_layerScaleY);
++        std::swap(m_drawable, other.m_drawable);
++        return *this;
++    }
++
+     ~MetalLayerHandle();
+ 
+     void Resize(const Vector2i& size);
 diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
 index a34ae2c..84d5696 100644
 --- a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
