@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEWiiUButtonA</key>
+	<integer>27</integer>
+	<key>OEWiiUButtonB</key>
+	<integer>29</integer>
+	<key>OEWiiUButtonDown</key>
+	<integer>81</integer>
+	<key>OEWiiUButtonHome</key>
+	<integer>49</integer>
+	<key>OEWiiUButtonL</key>
+	<integer>20</integer>
+	<key>OEWiiUButtonLeft</key>
+	<integer>80</integer>
+	<key>OEWiiUButtonMinus</key>
+	<integer>229</integer>
+	<key>OEWiiUButtonPlus</key>
+	<integer>40</integer>
+	<key>OEWiiUButtonR</key>
+	<integer>26</integer>
+	<key>OEWiiUButtonRight</key>
+	<integer>79</integer>
+	<key>OEWiiUButtonStickL</key>
+	<integer>9</integer>
+	<key>OEWiiUButtonStickR</key>
+	<integer>10</integer>
+	<key>OEWiiUButtonUp</key>
+	<integer>82</integer>
+	<key>OEWiiUButtonX</key>
+	<integer>22</integer>
+	<key>OEWiiUButtonY</key>
+	<integer>4</integer>
+	<key>OEWiiUButtonZL</key>
+	<integer>8</integer>
+	<key>OEWiiUButtonZR</key>
+	<integer>21</integer>
+	<key>OEWiiULeftAnalogDown</key>
+	<integer>14</integer>
+	<key>OEWiiULeftAnalogLeft</key>
+	<integer>13</integer>
+	<key>OEWiiULeftAnalogRight</key>
+	<integer>15</integer>
+	<key>OEWiiULeftAnalogUp</key>
+	<integer>12</integer>
+</dict>
+</plist>

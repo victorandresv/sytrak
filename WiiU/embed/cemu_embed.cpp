@@ -18,10 +18,14 @@
 #include "config/CemuConfig.h"
 #include "gui/interface/WindowSystem.h"
 #include "input/InputManager.h"
+#include "input/api/Controller.h"
+#include "input/emulated/VPADController.h"
 #include "util/crypto/aes128.h"
 
 #include <condition_variable>
 #include <execinfo.h>
+
+extern std::atomic_bool g_metalPaused; // MetalRenderer.cpp (patched)
 
 // ---- globals Cemu expects from its main.cpp ----
 std::atomic_bool g_isGPUInitFinished = false;
@@ -36,6 +40,11 @@ std::atomic<double> g_fps{0.0};
 std::atomic_bool g_gameExited{false};
 cemu_video_cb g_videoCb = nullptr;
 void* g_videoUser = nullptr;
+std::atomic_bool g_paused{false};
+std::atomic<uint32_t> g_buttons{0};
+std::atomic<float> g_axes[4]{};
+std::atomic_bool g_touchDown{false};
+std::atomic<float> g_touch[2]{};
 
 void SetError(std::string message)
 {
@@ -62,6 +71,11 @@ class AudioRing
 		m_count += n;
 		return true;
 	}
+	void Clear()
+	{
+		std::lock_guard lock(m_mutex);
+		m_read = m_count = 0;
+	}
 	size_t Pop(int16_t* out, size_t n)
 	{
 		std::lock_guard lock(m_mutex);
@@ -85,9 +99,11 @@ class EmbedAudio final : public IAudioAPI
   public:
 	using IAudioAPI::IAudioAPI;
 	AudioAPI GetType() const override { return Cubeb; } // reuses an existing enum value, nothing branches on it for us
-	bool NeedAdditionalBlocks() const override { return g_audioRing.Count() < (size_t)GetAudioDelay() * (m_bytesPerBlock / 2); }
+	bool NeedAdditionalBlocks() const override { return !g_paused && g_audioRing.Count() < (size_t)GetAudioDelay() * (m_bytesPerBlock / 2); }
 	bool FeedBlock(sint16* data) override
 	{
+		if (g_paused)
+			return true;
 		const size_t n = m_bytesPerBlock / 2;
 		std::vector<int16_t> scaled;
 		if (m_volume > 0 && m_volume < 100)
@@ -115,8 +131,56 @@ AudioAPIPtr MakeEmbedAudio(IAudioAPI::AudioType type, sint32 rate, sint32 channe
 // ---- video ----
 void OnFrame(const void* pixels, uint32 width, uint32 height, uint32 bytesPerRow, bool mainWindow, void*)
 {
-	if (mainWindow && g_videoCb)
-		g_videoCb(pixels, (int)width, (int)height, (int)bytesPerRow, g_videoUser);
+	if (g_videoCb)
+		g_videoCb(pixels, (int)width, (int)height, (int)bytesPerRow, mainWindow ? 0 : 1, g_videoUser);
+}
+
+// ---- input: one virtual GamePad fed through cemu_embed_set_input ----
+class EmbedController final : public ControllerBase
+{
+  public:
+	EmbedController() : ControllerBase("openemu-virtual", "OpenEmu") {}
+	std::string_view api_name() const override { return "Keyboard"; }
+	InputAPI::Type api() const override { return InputAPI::Keyboard; }
+	bool is_connected() override { return true; }
+	bool has_axis() const override { return true; }
+	bool has_position() override { return g_touchDown; }
+	glm::vec2 get_position() override { return {g_touch[0].load(), g_touch[1].load()}; }
+	ControllerState raw_state() override
+	{
+		static constexpr uint32 kHostButtons[] = {kButton0, kButton1, kButton2, kButton3, kButton4, kButton5, kButtonZL, kButtonZR,
+			kButton6, kButton7, kButton10, kButtonUp, kButtonDown, kButtonLeft, kButtonRight, kButton8, kButton9};
+		ControllerState state{};
+		const uint32_t held = g_buttons;
+		uint32 pressed[std::size(kHostButtons)];
+		size_t n = 0;
+		for (size_t i = 0; i < std::size(kHostButtons); i++)
+			if (held & (1u << i))
+				pressed[n++] = kHostButtons[i];
+		state.buttons.SetPressedButtons(std::span<uint32>(pressed, n));
+		state.axis = {g_axes[0].load(), g_axes[1].load()};
+		state.rotation = {g_axes[2].load(), g_axes[3].load()};
+		return state;
+	}
+};
+
+void MapVirtualController()
+{
+	auto host = std::make_shared<EmbedController>();
+	auto pad = InputManager::instance().set_controller(0, EmulatedController::Type::VPAD);
+	pad->add_controller(host);
+	using V = VPADController;
+	const std::pair<uint64, uint64> map[] = {
+		{V::kButtonId_A, kButton0}, {V::kButtonId_B, kButton1}, {V::kButtonId_X, kButton2}, {V::kButtonId_Y, kButton3},
+		{V::kButtonId_L, kButton4}, {V::kButtonId_R, kButton5}, {V::kButtonId_ZL, kButtonZL}, {V::kButtonId_ZR, kButtonZR},
+		{V::kButtonId_Plus, kButton6}, {V::kButtonId_Minus, kButton7}, {V::kButtonId_Home, kButton10},
+		{V::kButtonId_Up, kButtonUp}, {V::kButtonId_Down, kButtonDown}, {V::kButtonId_Left, kButtonLeft}, {V::kButtonId_Right, kButtonRight},
+		{V::kButtonId_StickL, kButton8}, {V::kButtonId_StickR, kButton9},
+		{V::kButtonId_StickL_Up, kAxisYP}, {V::kButtonId_StickL_Down, kAxisYN}, {V::kButtonId_StickL_Left, kAxisXN}, {V::kButtonId_StickL_Right, kAxisXP},
+		{V::kButtonId_StickR_Up, kRotationYP}, {V::kButtonId_StickR_Down, kRotationYN}, {V::kButtonId_StickR_Left, kRotationXN}, {V::kButtonId_StickR_Right, kRotationXP},
+	};
+	for (const auto& [mapping, button] : map)
+		pad->set_mapping(mapping, host, button);
 }
 
 // ---- tells Cemu how to create its renderer and learn about game exit ----
@@ -129,6 +193,7 @@ class EmbedSystem final : public CafeSystem::SystemImplementation
 	{
 		g_renderer = std::make_unique<MetalRenderer>();
 		MetalRenderer::GetInstance()->InitializeLayer({g_width, g_height}, true);
+		MetalRenderer::GetInstance()->InitializeLayer({CEMU_PAD_WIDTH, CEMU_PAD_HEIGHT}, false); // only drawn while pad_open is set
 	}
 };
 EmbedSystem g_embedSystem;
@@ -196,7 +261,7 @@ void GetWindowPhysSize(int& w, int& h) { w = s_windowInfo.phys_width; h = s_wind
 void GetPadWindowPhysSize(int& w, int& h) { w = s_windowInfo.phys_pad_width; h = s_windowInfo.phys_pad_height; }
 double GetWindowDPIScale() { return 1.0; }
 double GetPadDPIScale() { return 1.0; }
-bool IsPadWindowOpen() { return false; }
+bool IsPadWindowOpen() { return s_windowInfo.pad_open; }
 bool IsKeyDown(uint32) { return false; }
 bool IsKeyDown(PlatformKeyCodes) { return false; }
 std::string GetKeyCodeName(uint32) { return {}; }
@@ -223,6 +288,8 @@ extern "C" int cemu_embed_init(const char* dataDir, const char* userDir, int wid
 		info.height = info.phys_height = height;
 		info.dpi_scale = info.pad_dpi_scale = 1.0;
 		info.pad_open = false;
+		info.pad_width = info.phys_pad_width = CEMU_PAD_WIDTH;
+		info.pad_height = info.phys_pad_height = CEMU_PAD_HEIGHT;
 		info.window_main.backend = info.canvas_main.backend = WindowSystem::WindowHandleInfo::Backend::Cocoa;
 
 		const fs::path user = fs::path(userDir), data = fs::path(dataDir);
@@ -265,6 +332,7 @@ extern "C" int cemu_embed_init(const char* dataDir, const char* userDir, int wid
 
 		GraphicPack2::LoadAll();
 		InputManager::instance().load();
+		MapVirtualController();
 		CafeSystem::Initialize();
 		CafeSystem::SetImplementation(&g_embedSystem);
 
@@ -332,6 +400,35 @@ extern "C" int cemu_embed_launch(const char* gamePath)
 	}
 }
 
+extern "C" void cemu_embed_set_input(uint32_t buttons, float leftX, float leftY, float rightX, float rightY)
+{
+	g_buttons = buttons;
+	g_axes[0] = leftX;
+	g_axes[1] = leftY;
+	g_axes[2] = rightX;
+	g_axes[3] = rightY;
+}
+
+extern "C" void cemu_embed_set_touch(int down, float x, float y)
+{
+	g_touch[0] = std::min(1.0f, std::max(0.0f, x));
+	g_touch[1] = std::min(1.0f, std::max(0.0f, y));
+	g_touchDown = down != 0;
+}
+
+extern "C" void cemu_embed_set_pad_enabled(int enabled)
+{
+	WindowSystem::GetWindowInfo().pad_open = enabled != 0;
+}
+
+extern "C" void cemu_embed_set_paused(int paused)
+{
+	g_paused = paused != 0;
+	g_metalPaused = paused != 0;
+	if (paused)
+		g_audioRing.Clear();
+}
+
 extern "C" size_t cemu_embed_read_audio(int16_t* dst, size_t frames)
 {
 	return g_audioRing.Pop(dst, frames * 2) / 2;
@@ -347,6 +444,7 @@ extern "C" const char* cemu_embed_last_error(void)
 
 extern "C" void cemu_embed_shutdown(void)
 {
+	cemu_embed_set_paused(0); // a paused renderer would block the shutdown
 	CafeSystem::Shutdown(); // also stops a running title and the IOSU module threads
 	if (auto* mtlr = (MetalRenderer*)g_renderer.get())
 		mtlr->ShutdownLayer(true);

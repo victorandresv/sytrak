@@ -55,18 +55,22 @@ index ddc9417..dc67eb5 100644
  
  MetalLayerHandle::~MetalLayerHandle()
 diff --git a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
-index a34ae2c..e1e0735 100644
+index a34ae2c..67fb22c 100644
 --- a/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp
-@@ -2320,13 +2320,38 @@ void MetalRenderer::CopyBufferToBuffer(MTL::Buffer* src, uint32 srcOffset, MTL::
+@@ -2320,13 +2320,42 @@ void MetalRenderer::CopyBufferToBuffer(MTL::Buffer* src, uint32 srcOffset, MTL::
      //}
  }
  
 +MetalFrameSink g_metalFrameSink = nullptr;
 +void* g_metalFrameSinkUser = nullptr;
++std::atomic_bool g_metalPaused{false}; // OpenEmuCC: holds the GPU thread (and with it the game) at the next present
 +
  void MetalRenderer::SwapBuffer(bool mainWindow)
  {
++    while (g_metalPaused)
++        std::this_thread::sleep_for(std::chrono::milliseconds(2));
++
      if (!AcquireDrawable(mainWindow))
          return;
  
