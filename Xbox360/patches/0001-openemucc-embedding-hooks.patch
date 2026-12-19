@@ -1,0 +1,276 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a505f68..960df5b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -462,4 +462,9 @@ add_subdirectory(third_party)
+ 
+ add_subdirectory(src/xenia)
+ 
++# OpenEmuCC: the embedding library lives outside this tree.
++if(XENIA_EMBED_DIR)
++  add_subdirectory(${XENIA_EMBED_DIR} ${CMAKE_BINARY_DIR}/openemu_embed)
++endif()
++
+ set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT xenia-app)
+diff --git a/src/xenia/emulator.cc b/src/xenia/emulator.cc
+index e6efdc6..7d0ec88 100644
+--- a/src/xenia/emulator.cc
++++ b/src/xenia/emulator.cc
+@@ -2456,10 +2456,15 @@ X_STATUS Emulator::CompleteLaunch(const std::filesystem::path& path,
+   processor_->BeginVscrSatCensus();
+   // The window icon and on_launch listeners need the UI thread.
+   X_STATUS result = X_STATUS_UNSUCCESSFUL;
+-  display_window_->app_context().CallInUIThreadSynchronous(
+-      [this, &path, &module_path, &result]() {
+-        result = PrepareLaunch(path, module_path);
+-      });
++  // OpenEmuCC: embedded runs have no window; prepare on this thread.
++  if (display_window_) {
++    display_window_->app_context().CallInUIThreadSynchronous(
++        [this, &path, &module_path, &result]() {
++          result = PrepareLaunch(path, module_path);
++        });
++  } else {
++    result = PrepareLaunch(path, module_path);
++  }
+   if (XFAILED(result)) {
+     return result;
+   }
+@@ -2608,7 +2613,9 @@ void Emulator::ResetTitleState() {
+   title_name_ = "";
+   title_version_ = "";
+   indie_game_.reset();
+-  display_window_->SetIcon(nullptr, 0);
++  if (display_window_) {
++    display_window_->SetIcon(nullptr, 0);
++  }
+ }
+ 
+ X_STATUS Emulator::PrepareLaunch(const std::filesystem::path& path,
+@@ -2934,7 +2941,7 @@ X_STATUS Emulator::PrepareLaunch(const std::filesystem::path& path,
+       }
+ 
+       auto icon_block = game_info_database_->GetIcon();
+-      if (!icon_block.empty()) {
++      if (display_window_ && !icon_block.empty()) {
+         display_window_->SetIcon(icon_block.data(), icon_block.size());
+       }
+     }
+diff --git a/src/xenia/kernel/kernel_state.cc b/src/xenia/kernel/kernel_state.cc
+index 724d265..8b911b2 100644
+--- a/src/xenia/kernel/kernel_state.cc
++++ b/src/xenia/kernel/kernel_state.cc
+@@ -991,11 +991,14 @@ X_RESULT KernelState::ApplyTitleUpdate(
+     if (GetExecutableModule()) {
+       return X_STATUS_UNSUCCESSFUL;
+     }
+-    emulator_->display_window()->app_context().CallInUIThread([&]() {
+-      new xe::ui::HostNotificationWindow(
+-          emulator_->imgui_drawer(), "Warning!",
+-          "Title Update signature doesn't match. Skipping its application!", 0);
+-    });
++    if (emulator_->display_window()) {
++      emulator_->display_window()->app_context().CallInUIThread([&]() {
++        new xe::ui::HostNotificationWindow(
++            emulator_->imgui_drawer(), "Warning!",
++            "Title Update signature doesn't match. Skipping its application!",
++            0);
++      });
++    }
+     return X_STATUS_SUCCESS;
+   }
+   if (!patch_module) {
+diff --git a/src/xenia/kernel/xam/achievement_manager.cc b/src/xenia/kernel/xam/achievement_manager.cc
+index 4021bb7..2203bb1 100644
+--- a/src/xenia/kernel/xam/achievement_manager.cc
++++ b/src/xenia/kernel/xam/achievement_manager.cc
+@@ -153,6 +153,9 @@ void AchievementManager::ShowAchievementEarnedNotification(
+                   xe::to_utf8(achievement->achievement_name));
+ 
+   const Emulator* emulator = kernel_state()->emulator();
++  if (!emulator->display_window()) {
++    return;
++  }
+   ui::WindowedAppContext& app_context =
+       emulator->display_window()->app_context();
+   ui::ImGuiDrawer* imgui_drawer = emulator->imgui_drawer();
+diff --git a/src/xenia/kernel/xam/xam_ui.cc b/src/xenia/kernel/xam/xam_ui.cc
+index 3e8c6be..01b6046 100644
+--- a/src/xenia/kernel/xam/xam_ui.cc
++++ b/src/xenia/kernel/xam/xam_ui.cc
+@@ -66,6 +66,10 @@ template <typename T>
+ bool xeXamShowDialog(const std::function<T*()>& create_dialog,
+                      std::function<void(T*)> close_callback,
+                      xe::threading::Fence* closed_fence = nullptr) {
++  // OpenEmuCC: embedded runs have no window to show a dialog in.
++  if (!kernel_state()->emulator()->display_window()) {
++    return false;
++  }
+   xe::ui::WindowedAppContext& app_context =
+       kernel_state()->emulator()->display_window()->app_context();
+   return app_context.CallInUIThreadSynchronous([&]() {
+@@ -485,6 +489,18 @@ static dword_result_t XamShowMessageBoxUi(
+     return X_ERROR_ACCESS_DENIED;
+   }
+ 
++  // OpenEmuCC: no window, answer with the button the title preselected.
++  if (!kernel_state()->emulator()->display_window() &&
++      !(flags & (XMBox_PASSCODEMODE | XMBox_VERIFYPASSCODEMODE))) {
++    const uint32_t choice = active_button;
++    return xeXamDispatchWithoutDialog(
++        [result_ptr, choice]() -> X_RESULT {
++          result_ptr->ButtonPressed = choice;
++          return X_ERROR_SUCCESS;
++        },
++        overlapped);
++  }
++
+   kernel_state()->xam_state()->is_xam_dialog_present_.store(true);
+ 
+   const Emulator* emulator = kernel_state()->emulator();
+@@ -601,6 +617,10 @@ dword_result_t XNotifyQueueUI_entry(dword_t exnq, dword_t dwUserIndex,
+   xe::ui::ImGuiDrawer* imgui_drawer = emulator->imgui_drawer();
+   const uint8_t user_index = static_cast<uint8_t>(dwUserIndex);
+ 
++  if (!emulator->display_window()) {
++    return 0;
++  }
++
+   // Notifications register with the drawer when constructed.
+   emulator->display_window()->app_context().CallInUIThread(
+       [imgui_drawer, displayText, user_index, position_id]() {
+@@ -646,6 +666,21 @@ dword_result_t XamShowKeyboardUI_entry(
+     return X_ERROR_ACCESS_DENIED;
+   }
+ 
++  // OpenEmuCC: no window, the title gets the text it proposed.
++  if (!kernel_state()->emulator()->display_window()) {
++    std::u16string text =
++        default_text ? default_text.value() : std::u16string();
++    if (text.empty()) {
++      text = u"Player";
++    }
++    return xeXamDispatchWithoutDialog(
++        [buffer, buffer_length, text]() -> X_RESULT {
++          string_util::copy_and_swap_truncating(buffer, text, buffer_length);
++          return X_ERROR_SUCCESS;
++        },
++        overlapped);
++  }
++
+   kernel_state()->xam_state()->is_xam_dialog_present_.store(true);
+ 
+   const Emulator* emulator = kernel_state()->emulator();
+@@ -1220,9 +1255,11 @@ X_RESULT xeXamShowSigninUI(uint32_t user_index, uint32_t users_needed,
+   // XamUserLogonEx, then asks for the sign-in to be completed for that slot.
+   // There's no profile to pick then, so complete it without the picker, and
+   // announce the sign-in again as the console's sign-in UI does when it ends.
+-  if ((flags & static_cast<uint32_t>(SigninUiFlags::CompleteSignIn)) &&
+-      user_index < XUserMaxUserCount &&
+-      kernel_state()->xam_state()->IsUserSignedIn(user_index)) {
++  // OpenEmuCC: without a window the signed-in profile is the only choice.
++  if (!kernel_state()->emulator()->display_window() ||
++      ((flags & static_cast<uint32_t>(SigninUiFlags::CompleteSignIn)) &&
++       user_index < XUserMaxUserCount &&
++       kernel_state()->xam_state()->IsUserSignedIn(user_index))) {
+     // The dashboard waits for the UI to show and then close.
+     kernel_state()->xam_state()->is_xam_dialog_present_.store(true);
+     kernel_state()->BroadcastNotification(kXNotificationSystemUI, true);
+diff --git a/src/xenia/ui/metal/metal_presenter.h b/src/xenia/ui/metal/metal_presenter.h
+index cd25718..91870ae 100644
+--- a/src/xenia/ui/metal/metal_presenter.h
++++ b/src/xenia/ui/metal/metal_presenter.h
+@@ -86,6 +86,13 @@ class MetalPresenter : public Presenter {
+   Surface::TypeFlags GetSupportedSurfaceTypes() const override;
+   bool CaptureGuestOutput(RawImage& image_out) override;
+ 
++  // OpenEmuCC: every refreshed guest frame, for a host without a window.
++  // `gate` runs on the GPU command thread and may block (pause); `sink` runs on
++  // a Metal completion thread with RGBA8 pixels valid only during the call.
++  using FrameSink = void (*)(const void* pixels, uint32_t width,
++                             uint32_t height, uint32_t stride);
++  static void SetFrameSink(FrameSink sink, void (*gate)());
++
+   bool CopyTextureToGuestOutput(MTL::Texture* source_texture, id dest_texture,
+                                 uint32_t source_width, uint32_t source_height,
+                                 bool force_swap_rb, bool use_pwl_gamma_ramp,
+diff --git a/src/xenia/ui/metal/metal_presenter.mm b/src/xenia/ui/metal/metal_presenter.mm
+index 5cdd15b..604a656 100644
+--- a/src/xenia/ui/metal/metal_presenter.mm
++++ b/src/xenia/ui/metal/metal_presenter.mm
+@@ -770,6 +770,67 @@ MetalUIDrawContext metal_ui_draw_context(*this, static_cast<uint32_t>(drawable_t
+   XELOGI("Metal surface disconnected successfully");
+ }
+ 
++namespace {
++std::atomic<MetalPresenter::FrameSink> frame_sink{nullptr};
++std::atomic<void (*)()> frame_gate{nullptr};
++
++// Copies the frame to a CPU buffer without making the GPU thread wait.
++void DeliverFrame(id<MTLTexture> texture, id<MTLCommandQueue> queue,
++                  void* device) {
++  if (auto gate = frame_gate.load()) {
++    gate();
++  }
++  MetalPresenter::FrameSink sink = frame_sink.load();
++  if (!sink || texture.pixelFormat != MTLPixelFormatRGBA8Unorm) {
++    return;
++  }
++  constexpr int kBuffers = 3;
++  static id<MTLBuffer> buffers[kBuffers];
++  static dispatch_semaphore_t free_buffers = dispatch_semaphore_create(kBuffers);
++  static uint32_t next = 0;
++  // All buffers still in flight: drop this frame rather than stall the game.
++  if (dispatch_semaphore_wait(free_buffers, DISPATCH_TIME_NOW) != 0) {
++    return;
++  }
++  const uint32_t width = uint32_t(texture.width);
++  const uint32_t height = uint32_t(texture.height);
++  const uint32_t stride = width * 4;
++  const NSUInteger size = NSUInteger(stride) * height;
++  id<MTLBuffer>& buffer = buffers[next++ % kBuffers];
++  if (buffer.length != size) {
++    [buffer release];
++    buffer = [(__bridge id<MTLDevice>)device
++        newBufferWithLength:size
++                    options:MTLResourceStorageModeShared];
++  }
++  id<MTLCommandBuffer> commands = [queue commandBuffer];
++  id<MTLBlitCommandEncoder> blit = [commands blitCommandEncoder];
++  [blit copyFromTexture:texture
++                   sourceSlice:0
++                   sourceLevel:0
++                  sourceOrigin:MTLOriginMake(0, 0, 0)
++                    sourceSize:MTLSizeMake(width, height, 1)
++                      toBuffer:buffer
++             destinationOffset:0
++        destinationBytesPerRow:stride
++      destinationBytesPerImage:size];
++  [blit endEncoding];
++  id<MTLBuffer> pixels = buffer;
++  [commands addCompletedHandler:^(id<MTLCommandBuffer> completed) {
++    if (completed.status == MTLCommandBufferStatusCompleted) {
++      sink(pixels.contents, width, height, stride);
++    }
++    dispatch_semaphore_signal(free_buffers);
++  }];
++  [commands commit];
++}
++}  // namespace
++
++void MetalPresenter::SetFrameSink(FrameSink sink, void (*gate)()) {
++  frame_sink.store(sink);
++  frame_gate.store(gate);
++}
++
+ bool MetalPresenter::RefreshGuestOutputImpl(
+     uint32_t mailbox_index, uint32_t frontbuffer_width, uint32_t frontbuffer_height,
+     std::function<bool(GuestOutputRefreshContext& context)> refresher, bool& is_8bpc_out_ref) {
+@@ -822,6 +883,7 @@ MetalUIDrawContext metal_ui_draw_context(*this, static_cast<uint32_t>(drawable_t
+   guest_output_textures_[mailbox_index] = guest_output_texture;
+   last_guest_output_mailbox_index_.store(mailbox_index, std::memory_order_relaxed);
+   guest_output_submissions_[mailbox_index] = context.submission_id();
++  DeliverFrame(guest_output_texture, command_queue_, device_);
+   return true;
+ }
+ 

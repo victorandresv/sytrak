@@ -1,0 +1,234 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F1CA36000000000000000017 /* XeniaCCGameCore.m in Sources */ = {isa = PBXBuildFile; fileRef = F1CA3600000000000000000D; };
+		F1CA36000000000000000014 /* OpenEmuBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA36000000000000000011; };
+		F1CA36000000000000000016 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA36000000000000000013; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F1CA3600000000000000000C /* XeniaCCGameCore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeniaCCGameCore.h; sourceTree = "<group>"; };
+		F1CA3600000000000000000D /* XeniaCCGameCore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeniaCCGameCore.m; sourceTree = "<group>"; };
+		F1CA3600000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1CA3600000000000000000F /* OEX360SystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OEX360SystemResponderClient.h; path = "../OpenEmu/SystemPlugins/Xbox360/OEX360SystemResponderClient.h"; sourceTree = "<group>"; };
+		F1CA36000000000000000010 /* XeniaCC.oecoreplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XeniaCC.oecoreplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA36000000000000000011 /* OpenEmuBase.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OpenEmuBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA36000000000000000013 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F1CA36000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA36000000000000000014 /* OpenEmuBase.framework in Frameworks */,
+				F1CA36000000000000000016 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F1CA36000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				F1CA36000000000000000003 /* XeniaCC */,
+				F1CA36000000000000000004 /* Frameworks */,
+				F1CA36000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1CA36000000000000000003 /* XeniaCC */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA3600000000000000000C /* XeniaCCGameCore.h */,
+				F1CA3600000000000000000D /* XeniaCCGameCore.m */,
+				F1CA3600000000000000000F /* OEX360SystemResponderClient.h */,
+				F1CA3600000000000000000E /* Info.plist */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		F1CA36000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA36000000000000000011 /* OpenEmuBase.framework */,
+				F1CA36000000000000000013 /* Cocoa.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F1CA36000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA36000000000000000010 /* XeniaCC.oecoreplugin */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F1CA36000000000000000006 /* XeniaCC */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1CA3600000000000000001B /* Build configuration list for PBXNativeTarget "XeniaCC" */;
+			buildPhases = (
+				F1CA36000000000000000007 /* Sources */,
+				F1CA36000000000000000008 /* Frameworks */,
+				F1CA36000000000000000009 /* Build and bundle Xenia */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XeniaCC;
+			productName = XeniaCC;
+			productReference = F1CA36000000000000000010 /* XeniaCC.oecoreplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F1CA36000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = F1CA36000000000000000018 /* Build configuration list for PBXProject "XeniaCC" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = F1CA36000000000000000002;
+			productRefGroup = F1CA36000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1CA36000000000000000006 /* XeniaCC */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F1CA36000000000000000009 /* Build and bundle Xenia */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Build and bundle Xenia";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/libxenia_embed.dylib",
+			);
+			shellScript = "set -e
+bash \"$SRCROOT/build_core.sh\"
+";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1CA36000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA36000000000000000017 /* XeniaCCGameCore.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F1CA36000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/embed";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+			name = Debug;
+		};
+		F1CA3600000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/embed";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F1CA3600000000000000001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_LDFLAGS = "-framework QuartzCore";
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Debug;
+		};
+		F1CA3600000000000000001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_LDFLAGS = "-framework QuartzCore";
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1CA36000000000000000018 /* Build configuration list for PBXProject "XeniaCC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA36000000000000000019 /* Debug */,
+				F1CA3600000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1CA3600000000000000001B /* Build configuration list for PBXNativeTarget "XeniaCC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA3600000000000000001C /* Debug */,
+				F1CA3600000000000000001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F1CA36000000000000000001 /* Project object */;
+}

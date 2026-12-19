@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEControllerImageKey</key>
+	<string>controller_xbox360</string>
+	<key>OEControllerImageMaskKey</key>
+	<string>controller_xbox360_mask</string>
+	<key>OEControllerKeyPositionKey</key>
+	<dict>
+		<key>OEX360ButtonA</key>
+		<string>{365, 252}</string>
+		<key>OEX360ButtonB</key>
+		<string>{398, 285}</string>
+		<key>OEX360ButtonBack</key>
+		<string>{220, 318}</string>
+		<key>OEX360ButtonRB</key>
+		<string>{365, 370}</string>
+		<key>OEX360ButtonDown</key>
+		<string>{185, 172}</string>
+		<key>OEX360ButtonLeft</key>
+		<string>{157, 200}</string>
+		<key>OEX360ButtonRight</key>
+		<string>{213, 200}</string>
+		<key>OEX360ButtonStart</key>
+		<string>{280, 318}</string>
+		<key>OEX360ButtonStickL</key>
+		<string>{135, 285}</string>
+		<key>OEX360ButtonStickR</key>
+		<string>{315, 200}</string>
+		<key>OEX360ButtonUp</key>
+		<string>{185, 228}</string>
+		<key>OEX360ButtonLB</key>
+		<string>{135, 370}</string>
+		<key>OEX360ButtonX</key>
+		<string>{332, 285}</string>
+		<key>OEX360ButtonY</key>
+		<string>{365, 318}</string>
+		<key>OEX360LeftAnalogDown</key>
+		<string>{135, 258}</string>
+		<key>OEX360LeftAnalogLeft</key>
+		<string>{108, 285}</string>
+		<key>OEX360LeftAnalogRight</key>
+		<string>{162, 285}</string>
+		<key>OEX360LeftAnalogUp</key>
+		<string>{135, 312}</string>
+		<key>OEX360LeftTrigger</key>
+		<string>{135, 400}</string>
+		<key>OEX360RightAnalogDown</key>
+		<string>{315, 173}</string>
+		<key>OEX360RightAnalogLeft</key>
+		<string>{288, 200}</string>
+		<key>OEX360RightAnalogRight</key>
+		<string>{342, 200}</string>
+		<key>OEX360RightAnalogUp</key>
+		<string>{315, 227}</string>
+		<key>OEX360RightTrigger</key>
+		<string>{365, 400}</string>
+	</dict>
+</dict>
+</plist>

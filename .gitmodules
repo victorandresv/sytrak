@@ -106,3 +106,8 @@
 [submodule "Switch/ryubing"]
 	path = Switch/ryubing
 	url = https://git.ryujinx.app/projects/Ryubing.git
+[submodule "Xbox360/xenia"]
+	path = Xbox360/xenia
+	url = https://github.com/has207/xenia-edge.git
+	ignore = dirty
+	shallow = true

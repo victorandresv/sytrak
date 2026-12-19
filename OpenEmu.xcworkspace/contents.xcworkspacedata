@@ -71,6 +71,9 @@
       location = "group:WiiU/CemuCC.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:Xbox360/XeniaCC.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:Switch/RyubingCC.xcodeproj">
    </FileRef>
    <FileRef

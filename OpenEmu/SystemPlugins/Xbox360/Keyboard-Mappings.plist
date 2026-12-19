@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEX360ButtonA</key>
+	<integer>22</integer>
+	<key>OEX360ButtonB</key>
+	<integer>29</integer>
+	<key>OEX360ButtonBack</key>
+	<integer>229</integer>
+	<key>OEX360ButtonRB</key>
+	<integer>7</integer>
+	<key>OEX360ButtonDown</key>
+	<integer>81</integer>
+	<key>OEX360ButtonLeft</key>
+	<integer>80</integer>
+	<key>OEX360ButtonRight</key>
+	<integer>79</integer>
+	<key>OEX360ButtonStart</key>
+	<integer>40</integer>
+	<key>OEX360ButtonStickL</key>
+	<integer>8</integer>
+	<key>OEX360ButtonStickR</key>
+	<integer>10</integer>
+	<key>OEX360ButtonUp</key>
+	<integer>82</integer>
+	<key>OEX360ButtonLB</key>
+	<integer>20</integer>
+	<key>OEX360ButtonX</key>
+	<integer>4</integer>
+	<key>OEX360ButtonY</key>
+	<integer>27</integer>
+	<key>OEX360LeftTrigger</key>
+	<integer>26</integer>
+	<key>OEX360RightTrigger</key>
+	<integer>9</integer>
+</dict>
+</plist>
