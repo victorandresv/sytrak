@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEPS3ButtonHome</key>
+	<integer>49</integer>
+	<key>OEPS3ButtonCircle</key>
+	<integer>29</integer>
+	<key>OEPS3ButtonCross</key>
+	<integer>22</integer>
+	<key>OEPS3ButtonDown</key>
+	<integer>81</integer>
+	<key>OEPS3ButtonL1</key>
+	<integer>20</integer>
+	<key>OEPS3ButtonL2</key>
+	<integer>26</integer>
+	<key>OEPS3ButtonL3</key>
+	<integer>8</integer>
+	<key>OEPS3ButtonLeft</key>
+	<integer>80</integer>
+	<key>OEPS3ButtonR1</key>
+	<integer>7</integer>
+	<key>OEPS3ButtonR2</key>
+	<integer>9</integer>
+	<key>OEPS3ButtonR3</key>
+	<integer>10</integer>
+	<key>OEPS3ButtonRight</key>
+	<integer>79</integer>
+	<key>OEPS3ButtonSelect</key>
+	<integer>229</integer>
+	<key>OEPS3ButtonSquare</key>
+	<integer>4</integer>
+	<key>OEPS3ButtonStart</key>
+	<integer>40</integer>
+	<key>OEPS3ButtonTriangle</key>
+	<integer>27</integer>
+	<key>OEPS3ButtonUp</key>
+	<integer>82</integer>
+</dict>
+</plist>

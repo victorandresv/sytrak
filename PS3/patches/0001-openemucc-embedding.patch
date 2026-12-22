@@ -1,0 +1,108 @@
+diff --git a/Utilities/File.cpp b/Utilities/File.cpp
+index 4e640e2..d543797 100644
+--- a/Utilities/File.cpp
++++ b/Utilities/File.cpp
+@@ -2698,7 +2698,10 @@ const std::string& fs::get_config_dir([[maybe_unused]] bool get_config_subdirect
+ #else
+ 
+ #ifdef __APPLE__
+-		if (const char* home = ::getenv("HOME"))
++		// OpenEmuCC keeps this emulator apart from an installed RPCS3
++		if (const char* own = ::getenv("RPCS3_CONFIG_DIR"))
++			dir = own;
++		else if (const char* home = ::getenv("HOME"))
+ 			dir = home + "/Library/Application Support"s;
+ #else
+ 		if (const char* conf = ::getenv("XDG_CONFIG_HOME"))
+@@ -2746,7 +2749,9 @@ const std::string& fs::get_cache_dir()
+ #else
+ 
+ #ifdef __APPLE__
+-		if (const char* home = ::getenv("HOME"))
++		if (const char* own = ::getenv("RPCS3_CONFIG_DIR"))
++			dir = own + "/cache"s;
++		else if (const char* home = ::getenv("HOME"))
+ 			dir = home + "/Library/Caches"s;
+ #else
+ 		if (const char* cache = ::getenv("XDG_CACHE_HOME"))
+diff --git a/rpcs3/CMakeLists.txt b/rpcs3/CMakeLists.txt
+index 55ff94e..4056274 100644
+--- a/rpcs3/CMakeLists.txt
++++ b/rpcs3/CMakeLists.txt
+@@ -23,7 +23,7 @@ if(UNIX AND NOT APPLE AND NOT ANDROID)
+     endif()
+ endif()
+ 
+-if (NOT ANDROID)
++if (NOT ANDROID AND NOT RPCS3_EMBED_DIR)
+     # Qt
+     # finds Qt libraries and setups custom commands for MOC and UIC
+     # Must be done here because generated MOC and UIC targets cant
+@@ -34,13 +34,13 @@ endif()
+ # subdirectories
+ add_subdirectory(Emu)
+ 
+-if (NOT ANDROID)
++if (NOT ANDROID AND NOT RPCS3_EMBED_DIR)
+     add_subdirectory(rpcs3qt)
+ endif()
+ 
+ gen_git_version(${CMAKE_CURRENT_SOURCE_DIR})
+ 
+-if (NOT ANDROID)
++if (NOT ANDROID AND NOT RPCS3_EMBED_DIR)
+     # Build rpcs3_lib
+     add_library(rpcs3_lib STATIC)
+ 
+@@ -244,3 +244,8 @@ if (BUNDLE_UDEV_RULES)
+             DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/devd/ RENAME rpcs3.conf)
+     endif()
+ endif()
++
++# OpenEmuCC: the emulator as a library inside another app, without Qt
++if (RPCS3_EMBED_DIR)
++    add_subdirectory(${RPCS3_EMBED_DIR} ${CMAKE_BINARY_DIR}/openemu_embed)
++endif()
+diff --git a/rpcs3/Emu/RSX/VK/vkutils/instance.cpp b/rpcs3/Emu/RSX/VK/vkutils/instance.cpp
+index 531a0dc..c4a65a4 100644
+--- a/rpcs3/Emu/RSX/VK/vkutils/instance.cpp
++++ b/rpcs3/Emu/RSX/VK/vkutils/instance.cpp
+@@ -114,6 +114,11 @@ namespace vk
+ 		VkLayerSettingsCreateInfoEXT mvk_layer_settings_create_info{};
+ #endif
+ 
++#ifdef __APPLE__
++		// Only the Vulkan loader has portability enumeration; MoltenVK linked directly refuses it
++		const bool portability = supported_extensions(supported_extensions::instance).is_supported(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
++#endif
++
+ 		if (!fast)
+ 		{
+ 			extensions_loaded = true;
+@@ -126,7 +131,7 @@ namespace vk
+ 			}
+ 
+ #ifdef __APPLE__
+-			extensions.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
++			if (portability) extensions.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
+ 			extensions.push_back(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME);
+ 			if (support.is_supported(VK_EXT_LAYER_SETTINGS_EXTENSION_NAME))
+ 			{
+@@ -195,7 +200,7 @@ namespace vk
+ 		else
+ 		{
+ 			extensions_loaded = true;
+-			extensions.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
++			if (portability) extensions.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
+ 			extensions.push_back(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME);
+ 		}
+ #endif
+@@ -214,7 +219,7 @@ namespace vk
+ #endif
+ 		instance_info.pNext = next_info;
+ #ifdef __APPLE__
+-		instance_info.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
++		if (portability) instance_info.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
+ #endif
+ 
+ 		if (VkResult result = vkCreateInstance(&instance_info, nullptr, &m_instance); result != VK_SUCCESS)

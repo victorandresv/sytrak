@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OEControllerImageKey</key>
+	<string>controller_ps3</string>
+	<key>OEControllerImageMaskKey</key>
+	<string>controller_ps3_mask</string>
+	<key>OEControllerKeyPositionKey</key>
+	<dict>
+		<key>OEPS3ButtonHome</key>
+		<string>{250, 215}</string>
+		<key>OEPS3ButtonCircle</key>
+		<string>{414, 254}</string>
+		<key>OEPS3ButtonCross</key>
+		<string>{380, 222}</string>
+		<key>OEPS3ButtonDown</key>
+		<string>{119, 233}</string>
+		<key>OEPS3ButtonL1</key>
+		<string>{122, 345}</string>
+		<key>OEPS3ButtonL2</key>
+		<string>{122, 329}</string>
+		<key>OEPS3ButtonL3</key>
+		<string>{185, 192}</string>
+		<key>OEPS3ButtonLeft</key>
+		<string>{96, 254}</string>
+		<key>OEPS3ButtonR1</key>
+		<string>{377, 345}</string>
+		<key>OEPS3ButtonR2</key>
+		<string>{377, 329}</string>
+		<key>OEPS3ButtonR3</key>
+		<string>{315, 192}</string>
+		<key>OEPS3ButtonRight</key>
+		<string>{142, 254}</string>
+		<key>OEPS3ButtonSelect</key>
+		<string>{210, 253}</string>
+		<key>OEPS3ButtonSquare</key>
+		<string>{346, 254}</string>
+		<key>OEPS3ButtonStart</key>
+		<string>{288, 253}</string>
+		<key>OEPS3ButtonTriangle</key>
+		<string>{380, 286}</string>
+		<key>OEPS3ButtonUp</key>
+		<string>{119, 275}</string>
+		<key>OEPS3LeftAnalogDown</key>
+		<string>{184, 188}</string>
+		<key>OEPS3LeftAnalogLeft</key>
+		<string>{184, 188}</string>
+		<key>OEPS3LeftAnalogRight</key>
+		<string>{184, 188}</string>
+		<key>OEPS3LeftAnalogUp</key>
+		<string>{184, 188}</string>
+		<key>OEPS3RightAnalogDown</key>
+		<string>{315, 188}</string>
+		<key>OEPS3RightAnalogLeft</key>
+		<string>{315, 188}</string>
+		<key>OEPS3RightAnalogRight</key>
+		<string>{315, 188}</string>
+		<key>OEPS3RightAnalogUp</key>
+		<string>{315, 188}</string>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,234 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F1CA37000000000000000017 /* RPCS3CCGameCore.m in Sources */ = {isa = PBXBuildFile; fileRef = F1CA3700000000000000000D; };
+		F1CA37000000000000000014 /* OpenEmuBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA37000000000000000011; };
+		F1CA37000000000000000016 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CA37000000000000000013; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F1CA3700000000000000000C /* RPCS3CCGameCore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RPCS3CCGameCore.h; sourceTree = "<group>"; };
+		F1CA3700000000000000000D /* RPCS3CCGameCore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RPCS3CCGameCore.m; sourceTree = "<group>"; };
+		F1CA3700000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1CA3700000000000000000F /* OEPS3SystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OEPS3SystemResponderClient.h; path = "../OpenEmu/SystemPlugins/PlayStation3/OEPS3SystemResponderClient.h"; sourceTree = "<group>"; };
+		F1CA37000000000000000010 /* RPCS3CC.oecoreplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RPCS3CC.oecoreplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA37000000000000000011 /* OpenEmuBase.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OpenEmuBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1CA37000000000000000013 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F1CA37000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA37000000000000000014 /* OpenEmuBase.framework in Frameworks */,
+				F1CA37000000000000000016 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F1CA37000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				F1CA37000000000000000003 /* RPCS3CC */,
+				F1CA37000000000000000004 /* Frameworks */,
+				F1CA37000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1CA37000000000000000003 /* RPCS3CC */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA3700000000000000000C /* RPCS3CCGameCore.h */,
+				F1CA3700000000000000000D /* RPCS3CCGameCore.m */,
+				F1CA3700000000000000000F /* OEPS3SystemResponderClient.h */,
+				F1CA3700000000000000000E /* Info.plist */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		F1CA37000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA37000000000000000011 /* OpenEmuBase.framework */,
+				F1CA37000000000000000013 /* Cocoa.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F1CA37000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1CA37000000000000000010 /* RPCS3CC.oecoreplugin */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F1CA37000000000000000006 /* RPCS3CC */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1CA3700000000000000001B /* Build configuration list for PBXNativeTarget "RPCS3CC" */;
+			buildPhases = (
+				F1CA37000000000000000007 /* Sources */,
+				F1CA37000000000000000008 /* Frameworks */,
+				F1CA37000000000000000009 /* Build and bundle RPCS3 */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RPCS3CC;
+			productName = RPCS3CC;
+			productReference = F1CA37000000000000000010 /* RPCS3CC.oecoreplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F1CA37000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = F1CA37000000000000000018 /* Build configuration list for PBXProject "RPCS3CC" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = F1CA37000000000000000002;
+			productRefGroup = F1CA37000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1CA37000000000000000006 /* RPCS3CC */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F1CA37000000000000000009 /* Build and bundle RPCS3 */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Build and bundle RPCS3";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/libopenemu_rpcs3.dylib",
+			);
+			shellScript = "set -e
+bash \"$SRCROOT/build_core.sh\"
+";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1CA37000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1CA37000000000000000017 /* RPCS3CCGameCore.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F1CA37000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/embed";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+			name = Debug;
+		};
+		F1CA3700000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/embed";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F1CA3700000000000000001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_LDFLAGS = "-framework QuartzCore";
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Debug;
+		};
+		F1CA3700000000000000001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_LDFLAGS = "-framework QuartzCore";
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oecoreplugin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1CA37000000000000000018 /* Build configuration list for PBXProject "RPCS3CC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA37000000000000000019 /* Debug */,
+				F1CA3700000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1CA3700000000000000001B /* Build configuration list for PBXNativeTarget "RPCS3CC" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CA3700000000000000001C /* Debug */,
+				F1CA3700000000000000001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F1CA37000000000000000001 /* Project object */;
+}

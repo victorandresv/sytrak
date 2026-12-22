@@ -111,3 +111,8 @@
 	url = https://github.com/has207/xenia-edge.git
 	ignore = dirty
 	shallow = true
+[submodule "PS3/rpcs3"]
+	path = PS3/rpcs3
+	url = https://github.com/RPCS3/rpcs3.git
+	ignore = dirty
+	shallow = true
