@@ -68,8 +68,22 @@ static __weak OEGameCore *gCore;
 static char gSystemDir[1024];
 static char gSaveDir[1024];
 static struct retro_hw_render_callback gHW;
-static GLint gFBO;
+// Flycast draws here: its frames change size (320x240 title screens, 640x480, upscaled) while OpenEmu's buffer can't,
+// so each one is stretched over that buffer. Room for 4K, twice as wide for games that supersample horizontally.
+#define FRAME_MAX_W 5760
+#define FRAME_MAX_H 2160
+static GLuint gFrameFBO;
 static unsigned gVideoW = 640, gVideoH = 480;   // size of the frame Flycast really rendered
+
+// Internal resolution: menu name, value Flycast understands, and size of OpenEmu's buffer
+static const struct { NSString *name; const char *value; int width, height; } kResolutions[] = {
+    { @"Native (640x480)", "640x480",    640,  480 },
+    { @"2x (1280x960)",    "1280x960",  1280,  960 },
+    { @"3x (1920x1440)",   "1920x1440", 1920, 1440 },
+    { @"4K (2880x2160)",   "2880x2160", 2880, 2160 },
+};
+static const NSUInteger kResolutionCount = sizeof(kResolutions) / sizeof(kResolutions[0]);
+static NSUInteger gResolution = 1;              // 2x unless the user chose otherwise
 static double gFps = 60.0, gRate = 44100.0;     // Flycast can change both at runtime
 static uint32_t gButtons[MAX_PORTS];            // bit n = RETRO_DEVICE_ID_JOYPAD_n
 static int16_t  gAxis[MAX_PORTS][2][2];         // [port][left/right stick][x/y]
@@ -84,7 +98,7 @@ static void log_cb(enum retro_log_level level, const char *fmt, ...)
     NSLog(@"[Flycast] %s", buf);
 }
 
-static uintptr_t get_current_framebuffer(void) { return (uintptr_t)gFBO; }
+static uintptr_t get_current_framebuffer(void) { return (uintptr_t)gFrameFBO; }
 static retro_proc_address_t get_proc_address(const char *sym) { return (retro_proc_address_t)dlsym(RTLD_DEFAULT, sym); }
 
 static bool environment(unsigned cmd, void *data)
@@ -118,6 +132,7 @@ static bool environment(unsigned cmd, void *data)
         if (!strcmp(var->key, "reicast_threaded_rendering")) { var->value = "disabled"; return true; }
         // Without a render thread one retro_run = one rendered frame: 30 fps games would run 2x unless the host follows their real rate.
         if (!strcmp(var->key, "reicast_detect_vsync_swap_interval")) { var->value = "enabled"; return true; }
+        if (!strcmp(var->key, "reicast_internal_resolution")) { var->value = kResolutions[gResolution].value; return true; }
         return false;   // everything else: Flycast's defaults
     }
     case RETRO_ENVIRONMENT_SET_HW_SHARED_CONTEXT:
@@ -183,6 +198,7 @@ static int16_t input_state(unsigned port, unsigned device, unsigned index, unsig
     OEIntSize _bufferSize;
     BOOL _contextReady;
     NSString *_pendingStatePath;
+    NSArray<NSMutableDictionary *> *_displayModes;
 }
 
 - (instancetype)init
@@ -213,6 +229,9 @@ static int16_t input_state(unsigned port, unsigned device, unsigned index, unsig
     strlcpy(gSystemDir, biosDir.fileSystemRepresentation, sizeof(gSystemDir));
     strlcpy(gSaveDir, self.batterySavesDirectoryPath.fileSystemRepresentation, sizeof(gSaveDir));
 
+    gResolution = [self savedResolutionIndex];
+    _bufferSize = OEIntSizeMake(kResolutions[gResolution].width, kResolutions[gResolution].height);
+
     lr.set_environment(environment);
     lr.set_video_refresh(video_refresh);
     lr.set_audio_sample(audio_sample);
@@ -237,20 +256,18 @@ static int16_t input_state(unsigned port, unsigned device, unsigned index, unsig
     lr.get_system_av_info(&av);
     if (av.timing.fps > 0)         gFps  = av.timing.fps;
     if (av.timing.sample_rate > 0) gRate = av.timing.sample_rate;
-    // The FBO must match the frame Flycast renders (max_width/height is a larger, square worst case).
-    if (av.geometry.base_width > 0 && av.geometry.base_height > 0)
-        _bufferSize = OEIntSizeMake(av.geometry.base_width, av.geometry.base_height);
-
     return YES;
 }
 
 - (void)executeFrame
 {
     [self.renderDelegate presentDoubleBufferedFBO];
-    glGetIntegerv(GL_FRAMEBUFFER_BINDING, &gFBO);
+    GLint target = 0;
+    glGetIntegerv(GL_FRAMEBUFFER_BINDING, &target);
 
     if (!_contextReady) {
         // The GL context only exists on the emulation thread, so this can't happen at load time.
+        [self createFrameBuffer];
         if (gHW.context_reset)
             gHW.context_reset();
         _contextReady = YES;
@@ -265,6 +282,35 @@ static int16_t input_state(unsigned port, unsigned device, unsigned index, unsig
 
     lr.run();
 
+    GLsizei width = MIN(gVideoW, FRAME_MAX_W), height = MIN(gVideoH, FRAME_MAX_H);
+    // Linear only to shrink: enlarging with it would blend in leftovers from a larger frame along the edges
+    BOOL enlarging = width <= _bufferSize.width && height <= _bufferSize.height;
+    GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);   // Flycast caches its GL state: leave it as it was
+    glDisable(GL_SCISSOR_TEST);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, gFrameFBO);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, target);
+    glBlitFramebuffer(0, 0, width, height, 0, 0, _bufferSize.width, _bufferSize.height,
+                      GL_COLOR_BUFFER_BIT, enlarging ? GL_NEAREST : GL_LINEAR);
+    if (scissor)
+        glEnable(GL_SCISSOR_TEST);
+    glBindFramebuffer(GL_FRAMEBUFFER, target);
+}
+
+- (void)createFrameBuffer
+{
+    GLuint buffers[2];
+    glGenRenderbuffers(2, buffers);
+    glBindRenderbuffer(GL_RENDERBUFFER, buffers[0]);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, FRAME_MAX_W, FRAME_MAX_H);
+    glBindRenderbuffer(GL_RENDERBUFFER, buffers[1]);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, FRAME_MAX_W, FRAME_MAX_H);
+    glGenFramebuffers(1, &gFrameFBO);
+    glBindFramebuffer(GL_FRAMEBUFFER, gFrameFBO);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, buffers[0]);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, buffers[1]);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+        NSLog(@"[Flycast] could not create the frame buffer");
+    glClear(GL_COLOR_BUFFER_BIT);
 }
 
 - (void)resetEmulation
@@ -288,6 +334,38 @@ static int16_t input_state(unsigned port, unsigned device, unsigned index, unsig
 - (NSTimeInterval)frameInterval { return gFps; }
 - (NSUInteger)channelCount { return 2; }
 - (double)audioSampleRate { return gRate; }
+
+#pragma mark - Display mode: internal resolution
+
+- (NSUInteger)savedResolutionIndex
+{
+    for (NSUInteger i = 0; i < kResolutionCount; i++)
+        if ([kResolutions[i].name isEqual:self.displayModeInfo[@"resolution"]])
+            return i;
+    return 1;
+}
+
+- (NSArray<NSDictionary<NSString *, id> *> *)displayModes
+{
+    if (!_displayModes) {
+        // OpenEmu's 3D buffer can't be resized while the game runs
+        NSMutableArray *modes = [NSMutableArray arrayWithObject:@{ OEGameCoreDisplayModeLabelKey : @"Internal Resolution (reopen the game)" }];
+        NSUInteger saved = [self savedResolutionIndex];
+        for (NSUInteger i = 0; i < kResolutionCount; i++)
+            [modes addObject:[@{ OEGameCoreDisplayModeNameKey : kResolutions[i].name,
+                                 OEGameCoreDisplayModePrefKeyNameKey : @"resolution",
+                                 OEGameCoreDisplayModeStateKey : @(i == saved) } mutableCopy]];
+        _displayModes = modes;
+    }
+    return _displayModes;
+}
+
+- (void)changeDisplayWithMode:(NSString *)displayMode
+{
+    for (NSMutableDictionary *mode in [self displayModes])
+        if (mode[OEGameCoreDisplayModeNameKey])
+            mode[OEGameCoreDisplayModeStateKey] = @([mode[OEGameCoreDisplayModeNameKey] isEqual:displayMode]);
+}
 
 #pragma mark - Save states
 
