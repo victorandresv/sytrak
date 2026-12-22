@@ -37,7 +37,7 @@ extension NSXPCConnection {
     static let helperServiceNameArgumentPrefix = "--org.openemu.broker.name="
     private static var xpcTaskKey = 0
     
-    static func makeConnection(serviceName name: String, executableURL url: URL) throws -> NSXPCConnection {
+    static func makeConnection(serviceName name: String, executableURL url: URL, translated: Bool = false) throws -> NSXPCConnection {
         let identifier = UUID().uuidString
         
         /// 1. Launch Helper App
@@ -46,6 +46,11 @@ extension NSXPCConnection {
         let task = Process()
         task.executableURL = url
         task.arguments = ["\(Self.helperIdentifierArgumentPrefix)\(identifier)", "\(Self.helperServiceNameArgumentPrefix)\(name)"]
+        if translated {
+            // arch replaces itself with the helper, so this is still the helper's process
+            task.executableURL = URL(fileURLWithPath: "/usr/bin/arch")
+            task.arguments = ["-x86_64", url.path] + (task.arguments ?? [])
+        }
         task.terminationHandler = { task in
             os_log(.error, log: .helper,
                    "Helper terminated unexpectedly. { id = %{public}@, reason = %ld, exit = %d }",
@@ -101,7 +106,8 @@ extension NSXPCConnection {
 #if XPC_WAIT_FOREVER
         sem.wait()
 #else
-        if sem.wait(timeout: .now() + .seconds(2)) == .timedOut {
+        // The first translated run of a binary has to wait for Rosetta to translate it
+        if sem.wait(timeout: .now() + .seconds(translated ? 30 : 2)) == .timedOut {
             // mediation of connection between host and helper via broker timed out
             os_log(.error, log: .helper, "Timeout waiting for listener endpoint from broker.")
             

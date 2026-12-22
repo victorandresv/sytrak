@@ -574,13 +574,7 @@ final class OEGameDocument: NSDocument {
     // MARK: - Setup
     
     func setUpGame(completionHandler handler: @escaping (_ success: Bool, _ error: Error?) -> Void) {
-        do {
-            // TODO: Remove after further testing.
-            try corePlugin.bundle.loadAndReturnError()
-        } catch {
-            handler(false, error)
-            return
-        }
+        // The core is only loaded by the helper: it may have to run translated, which this process can't do
         guard
             emulationStatus == .notSetup,
             checkRequiredFiles(),

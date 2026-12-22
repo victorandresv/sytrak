@@ -23,6 +23,7 @@
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import Foundation
+import Security
 @_implementationOnly import os.log
 import OpenEmuKitPrivate
 
@@ -40,6 +41,27 @@ import OpenEmuKitPrivate
         Bundle.main.url(forAuxiliaryExecutable: helperExecutableName)
     }
     
+    /// The cores OpenEmu downloads were made for the Intel app: many carry no arm64 code, or arm64 code without a
+    /// signature, which Apple silicon refuses to load. Those run in a helper translated by Rosetta, as they did there.
+    static func needsRosetta(corePlugin url: URL) -> Bool {
+#if arch(arm64)
+        guard let bundle = Bundle(url: url), let executable = bundle.executableURL else { return false }
+        // Checked first: asking a single-architecture file about another one answers for the one it has
+        guard bundle.executableArchitectures?.contains(NSNumber(value: NSBundleExecutableArchitectureARM64)) == true
+        else { return true }
+        let arm64 = [kSecCodeAttributeArchitecture: NSNumber(value: CPU_TYPE_ARM64)] as CFDictionary
+        var code: SecStaticCode?
+        var info: CFDictionary?
+        guard SecStaticCodeCreateWithPathAndAttributes(executable as CFURL, [], arm64, &code) == errSecSuccess,
+              let code = code,
+              SecCodeCopySigningInformation(code, [], &info) == errSecSuccess
+        else { return true }
+        return (info as NSDictionary?)?[kSecCodeInfoIdentifier] == nil
+#else
+        return false
+#endif
+    }
+    
     var helperConnection: NSXPCConnection?
     var gameCoreOwnerProxy: OEThreadProxy?
     
@@ -49,7 +71,8 @@ import OpenEmuKitPrivate
         
         let cn: NSXPCConnection
         do {
-            cn = try .makeConnection(serviceName: serviceName, executableURL: executableURL)
+            cn = try .makeConnection(serviceName: serviceName, executableURL: executableURL,
+                                     translated: Self.needsRosetta(corePlugin: startupInfo.corePluginURL))
             helperConnection = cn
         } catch {
             DispatchQueue.main.async {
